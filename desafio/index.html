@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>/* 28/11/2026: o QR do cartão de VO₂ aponta para /desafio/#inscricao → pesquisa rápida da tenda. A inscrição do Desafio continua pelo botão dentro da página. */
+if(location.hash==="#inscricao") location.replace("../vo2-tenda/");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafio AJR — Tenda AJR Performance</title>
 <meta name="description" content="Desafio do Levantamento Terra Isométrico — ranking oficial da Tenda AJR Performance.">
@@ -481,7 +483,9 @@ const CONFIG = {
   EVENTOS: [
     { id: "barrabonita-2026", nome: "Meia Maratona de Barra Bonita", prefixo: "BB", data: "01/11/2026", local: "Barra Bonita/SP" },
     { id: "96fm-2026", nome: "Corrida 96 FM", prefixo: "96FM", data: "2026", local: "Bauru/SP" },
-    { id: "bauru-shopping-2026", nome: "Track&Field Bauru Shopping (Carbogelo)", prefixo: "TF", data: "20 e 22/11/2026", local: "Bauru/SP" }
+    { id: "bauru-shopping-2026", nome: "Track&Field Bauru Shopping (Carbogelo)", prefixo: "TF", data: "20 e 22/11/2026", local: "Bauru/SP" },
+    { id: "carbogelo-prevenda-2026", nome: "Lista VIP Carbogelo (pré-venda)", prefixo: "VIP", data: "todos os eventos", local: "Tenda AJR" },
+    { id: "tenda-vo2-2026", nome: "Tenda AJR · Teste de VO₂ (cartão)", prefixo: "VO2", data: "todos os eventos", local: "Tenda AJR" }
   ],
 
   // Patrocinadores da tenda — a ordem aparece no painel.
@@ -490,7 +494,8 @@ const CONFIG = {
     { id:"g4",        nome:"G4",              desc:"automação" },
     { id:"mori",      nome:"Mori Consulting", desc:"comércio exterior" },
     { id:"vitallite", nome:"Vitallitè",       desc:"médicos e psicólogos" },
-    { id:"salutem",   nome:"Salutem",         desc:"farmácia" }
+    { id:"salutem",   nome:"Salutem",         desc:"farmácia" },
+    { id:"clutch",    nome:"Clutch.App",      desc:"inteligência artificial" }
   ],
 
   UNIDADE: "kgf",
@@ -532,14 +537,21 @@ const CONFIG = {
     { id:"suplementacao", txt:"Acertar a suplementação (vitaminas, proteína, creatina)", sp:["ajr","salutem"], forca:"forte" },
     { id:"farmacia",    txt:"Ter uma farmácia de confiança, com orientação e bom preço", sp:"salutem", forca:"forte" },
     { id:"equipe",      txt:"Cuidar da saúde e do bem-estar da minha equipe", sp:["ajr","vitallite","salutem"], forca:"forte" },
-    { id:"estresse",    txt:"Cuidar do estresse, ansiedade ou sono",        sp:"vitallite", forca:"forte" }
+    { id:"estresse",    txt:"Cuidar do estresse, ansiedade ou sono",        sp:"vitallite", forca:"forte" },
+    // Lista VIP Carbogelo (28/11): palavras ordenadas por toque (q4 guarda a ORDEM, 1º|2º|...)
+    { id:"rk_performance", txt:"🏃 Performance",             sp:"ajr",            forca:"forte", rk:true },
+    { id:"rk_saude",       txt:"💊 Saúde",                   sp:"salutem",        forca:"forte", rk:true },
+    { id:"rk_vendas",      txt:"📈 Vendas",                  sp:"g4",             forca:"forte", rk:true },
+    { id:"rk_importacao",  txt:"🌎 Importação",              sp:"mori",           forca:"forte", rk:true },
+    { id:"rk_ia",          txt:"🤖 Inteligência Artificial", sp:["g4","clutch"],  forca:"forte", rk:true }
   ],
   MAX_TAGS: 5,
 
   // Segmentos em que um DECISOR sem tag ainda vale como amarelo (parceiros B2B).
   SEGMENTOS_B2B: {
     g4:   ["construcao","comercio","servicos","saude","educacao","agro","ti"],
-    mori: ["comercio","agro"]
+    mori: ["comercio","agro"],
+    clutch: []
   }
 };
 
@@ -549,17 +561,46 @@ const CONFIG = {
    v1: critérios originais, usados só nos leads captados antes da mudança.
    =================================================================== */
 const V2_POSICOES = CONFIG.POSICOES.map(p=>p.id);
-function ehV2(L){ return V2_POSICOES.indexOf(L.q3) > -1; }
+function ehV2(L){ return V2_POSICOES.indexOf(L.q3) > -1 || L.q1==="vo2tenda"; }
 function lista(v){ return Array.isArray(v) ? v : String(v||"").split("|").filter(Boolean); }
 function rotulo(arr, id){ const o = arr.find(x=>x.id===id); return o ? o.txt : (id||""); }
-const CONTATO = { semana:"Sim, essa semana", inicio:"Começo da semana", fim:"Fim da semana", novidades:"Só novidades" };
-function querContato(L){ return ["semana","inicio","fim"].indexOf(L.q5) > -1; }
+const CONTATO = { mes:"Teste ainda este mês", proximo:"Teste no mês que vem", info:"Quer saber mais antes", lancamento:"Avisar no lançamento", semana:"Sim, essa semana", inicio:"Começo da semana", fim:"Fim da semana", novidades:"Só novidades" };
+function querContato(L){ return ["semana","inicio","fim","mes","proximo"].indexOf(L.q5) > -1; }
 function contatoTxt(L){ return CONTATO[L.q5] || L.q5 || ""; }
 function ehDecisor(L){ const p = CONFIG.POSICOES.find(x=>x.id===L.q3); return !!(p && p.decisor); }
 
 function qualificar(L){ return ehV2(L) ? qualificarV2(L) : qualificarV1(L); }
 
+/* Lista VIP Carbogelo: q1="prevenda", q3 = dono | liberal | analista | outro, q4 = 5 palavras na ordem.
+   Lead do parceiro: palavra dele em 1º/2º = quente. Parceiros B2B (g4, Mori, Clutch) exigem empresa para verde. */
+const B2B_PREVENDA = ["g4","mori","clutch"];
+function ehPrevenda(L){ return L.q1==="prevenda" || L.q1==="vo2tenda"; }
+const TRAB = { dono:"Tem negócio próprio", liberal:"Autônomo(a)", analista:"Trabalha em empresa", outro:"Estuda / outro" };
+function trabTxt(L){ return TRAB[L.q3] || L.q3 || ""; }
+function qualificarPrevenda(L){
+  const ordem = lista(L.q4), emp = (L.q3==="dono" || L.q3==="liberal"), out = {};
+  CONFIG.PATROCINADORES.forEach(sp=>{
+    const pos = ordem.map((id,i)=>({id:id,i:i})).filter(x=>{ const t=CONFIG.TAGS.find(t=>t.id===x.id); return t && [].concat(t.sp).indexOf(sp.id)>-1; });
+    if(!pos.length){ out[sp.id] = ["vermelho","Sem palavra deste parceiro"]; return; }
+    const m = pos.reduce((a,b)=>a.i<b.i?a:b), lug = m.i+1, nome = (CONFIG.TAGS.find(t=>t.id===m.id)||{}).txt;
+    const b2b = B2B_PREVENDA.indexOf(sp.id)>-1, txt = `${nome} em ${lug}º`;
+    let cor;
+    if(b2b){
+      if(lug<=2 && emp) cor="verde"; else if(lug<=2 || (lug===3 && emp)) cor="amarelo"; else cor="vermelho";
+      out[sp.id] = [cor, txt + " · " + trabTxt(L)];
+    } else {
+      cor = lug<=2 ? "verde" : (lug===3 ? "amarelo" : "vermelho");
+      out[sp.id] = [cor, txt];
+    }
+  });
+  return out;
+}
+
+/* Cartão de VO₂ (tenda): q1="vo2tenda". Mesmo formato da Lista VIP (ranking rk_* em q4 + como trabalha em q3). */
+function ehVo2(L){ return L.q1==="vo2tenda"; }
+
 function qualificarV2(L){
+  if (ehPrevenda(L)) return qualificarPrevenda(L);
   const tags  = lista(L.q4);
   const sem   = querContato(L);
   const dec   = ehDecisor(L);
@@ -813,7 +854,7 @@ function montarOpcoes(){
   document.getElementById("optsQ3").innerHTML = CONFIG.POSICOES.filter(o=>!o.oculto).map(o=>
     `<label class="opt"><input type="radio" name="q3" value="${esc(o.id)}"><span>${esc(o.txt)}</span></label>`).join("");
   // ordem nova a cada pessoa: ninguém percebe blocos por empresa e nenhuma tag leva vantagem
-  document.getElementById("optsQ4").innerHTML = embaralhar(CONFIG.TAGS).map(o=>
+  document.getElementById("optsQ4").innerHTML = embaralhar(CONFIG.TAGS.filter(t=>!t.rk)).map(o=>
     `<label class="opt"><input type="checkbox" name="q4" value="${esc(o.id)}"><span>${esc(o.txt)}</span></label>`).join("");
   limitarTags();
 }
@@ -1025,16 +1066,17 @@ const ROT_V1 = {
   q3:{empresa:"Empresa própria / sócio",autonomo:"Autônomo",clt:"CLT",estudante:"Estudante"},
   q4:{processos:"Otimizar processos",fornecedores:"Fornecedores fora do Brasil",limite:"Rotina no limite",saude_freq:"Acompanhamento de saúde",performance:"Performance"}
 };
-function areaTxt(L){ return ehV2(L) ? rotulo(CONFIG.AREAS, L.q2) : (ROT_V1.q2[L.q2]||L.q2||""); }
-function posicaoTxt(L){ return ehV2(L) ? rotulo(CONFIG.POSICOES, L.q3) : (ROT_V1.q3[L.q3]||L.q3||""); }
-function decisorTxt(L){ return ehV2(L) ? (ehDecisor(L) ? "Sim" : "Não") : (L.q3==="empresa" ? "Sim" : "—"); }
+function areaTxt(L){ if (ehVo2(L)) return "Cartão VO₂"; return ehV2(L) ? rotulo(CONFIG.AREAS, L.q2) : (ROT_V1.q2[L.q2]||L.q2||""); }
+function posicaoTxt(L){ if (ehPrevenda(L)) return trabTxt(L); return ehV2(L) ? rotulo(CONFIG.POSICOES, L.q3) : (ROT_V1.q3[L.q3]||L.q3||""); }
+function decisorTxt(L){ if (ehPrevenda(L)) return trabTxt(L); return ehV2(L) ? (ehDecisor(L) ? "Sim" : "Não") : (L.q3==="empresa" ? "Sim" : "—"); }
 function interessesTxt(L){
+  if (ehPrevenda(L)) return lista(L.q4).map((id,i)=>`${i+1}º ${rotulo(CONFIG.TAGS,id)}`).join(" · ");
   return lista(L.q4).map(id=> ehV2(L) ? rotulo(CONFIG.TAGS,id) : (ROT_V1.q4[id]||id)).join(", ");
 }
 function renderTagSum(){
   const novos = LEADS.filter(ehV2);
   if(!novos.length){ document.getElementById("tagSum").innerHTML = `<span class="muted" style="border:0;background:none;padding:0">Nenhuma inscrição no formato novo ainda.</span>`; return; }
-  const cont = CONFIG.TAGS.map(t=>({t:t, n:novos.filter(l=>lista(l.q4).indexOf(t.id)>-1).length}))
+  const cont = CONFIG.TAGS.map(t=>({t:t, n:novos.filter(l=>(ehPrevenda(l) ? lista(l.q4).slice(0,2) : lista(l.q4)).indexOf(t.id)>-1).length}))
                           .sort((a,b)=>b.n-a.n);
   document.getElementById("tagSum").innerHTML = cont.map(c=>
     `<span>${esc(c.t.txt)}<b>${c.n}</b> <small class="muted">${Math.round(c.n*100/novos.length)}%</small></span>`).join("");
@@ -1077,7 +1119,7 @@ document.getElementById("btnCsvAll").addEventListener("click", ()=>{
   LEADS.forEach(x=>{
     const q = qualificar(x);
     const l = [x.codigo,x.nome,x.whatsapp,x.cidade,x.sexo==="F"?"Feminino":"Masculino",x.kgf||"",x.peso||"",
-               x.q1==="atleta"?"Atleta":"Acompanhante",areaTxt(x),posicaoTxt(x),decisorTxt(x),interessesTxt(x),
+               x.q1==="vo2tenda"?"Cartão VO₂":x.q1==="prevenda"?"Lista VIP":(x.q1==="atleta"?"Atleta":"Acompanhante"),areaTxt(x),posicaoTxt(x),decisorTxt(x),interessesTxt(x),
                contatoTxt(x)];
     CONFIG.PATROCINADORES.forEach(s=>{ l.push(q[s.id][0].toUpperCase()); l.push(q[s.id][1]); });
     linhas.push(l);

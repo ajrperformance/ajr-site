@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teste de VO₂ máx · condição da Tenda AJR</title>
+<meta name="description" content="Responda em 20 segundos e garanta o Teste de VO₂ máx em Bauru por R$ 299,90.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1424">
+<meta property="og:title" content="Qual é o seu VO₂ máx?">
+<meta property="og:description" content="Condição especial da Tenda AJR no Teste de VO₂ máx em Bauru.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1424; --bg2:#0d1a2f; --card:#112039; --line:#1d2f4f; --line2:#2a4068;
+  --tx:#eef1f6; --tx2:#c6cfdb; --mut:#93a1b6; --dim:#62738d;
+  --gold:#f5c21b; --gold2:#ffd54a; --goldd:rgba(245,194,27,.12);
+  --ice:#EAF4FF; --ice3:#8DB8FF; --raio:#FFC72C; --pink:#ff2d87;
+  --err:#ff7a6b; --r:12px;
+  --h:'Space Grotesk',system-ui,sans-serif; --b:'Inter',system-ui,sans-serif; --m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 var(--b);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(700px 380px at 85% -60px,rgba(255,45,135,.14),transparent 70%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+.top{border-bottom:1px solid var(--line);background:rgba(10,20,36,.86)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.top img{height:28px;width:auto;display:block}
+.top .tag{font-family:var(--m);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,194,27,.4);border-radius:999px;padding:4px 10px}
+
+/* hero compacto */
+.hero{display:flex;gap:14px;align-items:center;padding:20px 0 4px}
+.hero svg{width:66px;height:66px;flex:none;filter:drop-shadow(0 8px 18px rgba(59,123,224,.35))}
+.wm{font-family:'Pacifico',cursive;font-size:24px;line-height:1.15}
+.wm .a{color:var(--ice)} .wm .b{color:var(--raio)}
+h1{font-family:var(--h);font-weight:700;letter-spacing:-.02em;line-height:1.08;font-size:clamp(25px,7vw,32px)}
+h1 em{font-style:normal;color:var(--pink)}
+.sub{color:var(--tx2);font-size:14.5px;margin-top:4px}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.perks span{font-size:13px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:6px 11px;color:var(--tx2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;color:var(--tx2);margin-bottom:6px;font-weight:500}
+.field input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:16px;outline:none}
+.field input:focus{border-color:var(--gold)}
+
+.q{font-family:var(--h);font-weight:700;font-size:18px;line-height:1.2;margin:18px 0 4px}
+.qh{font-size:13px;color:var(--mut);margin-bottom:10px}
+.qh a{color:var(--mut);cursor:pointer;text-decoration:underline;margin-left:4px}
+
+/* ranking */
+.rank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rank .rk{width:calc((100% - 16px)/3)}
+.rk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:86px;padding:10px 6px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .15s,background .15s}
+.rk:active{transform:scale(.96)}
+.rk .e{font-size:30px;line-height:1}
+.rk .t{font-size:13px;font-weight:600;text-align:center;line-height:1.15;color:var(--tx2)}
+.rk .n{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#111;
+  font:700 13px/24px var(--m);text-align:center;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.rk.on{border-color:var(--gold);background:var(--goldd)}
+.rk.on .n{transform:scale(1)}
+.rk.on .t{color:var(--tx)}
+
+.chips{display:flex;gap:8px}
+.chips.trab{display:grid;grid-template-columns:1fr 1fr}
+.chips.trab .chip{font-size:14.5px;padding:12px 8px}
+.chip{flex:1;position:relative;padding:13px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);cursor:pointer;text-align:center;font-size:15.5px;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){border-color:var(--gold);background:var(--goldd);color:var(--gold2)}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-size:13px;font-weight:600;color:var(--dim);cursor:pointer;transition:all .2s}
+.tab b{width:20px;height:20px;border-radius:50%;background:var(--line2);color:var(--tx2);font:700 11px/20px var(--m);text-align:center;flex:none}
+.tab.on{border-color:var(--gold);color:var(--tx)}
+.tab.on b{background:var(--gold);color:#111}
+.tab.ok{color:var(--tx2)}
+.tab.ok b{background:#25d366;color:#0a1424;font-size:0}
+.tab.ok b:after{content:"✓";font-size:12px}
+.tab:disabled{cursor:default}
+.falta{font-family:var(--m);font-size:11.5px;color:var(--gold);text-align:center;margin-bottom:14px;letter-spacing:.3px}
+.pane{display:none}.pane.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pane .q:first-child{margin-top:4px}
+.lgpd{font-size:11px;color:var(--dim);line-height:1.4;margin:16px 0 8px}
+.err{color:var(--err);font-size:14px;min-height:20px;margin-bottom:6px}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:12px;font-weight:700;font-size:17px;border:0;cursor:pointer;text-decoration:none}
+.btn-gold{background:var(--gold);color:#111;box-shadow:0 8px 30px rgba(245,194,27,.2)}
+.btn-gold:disabled{opacity:.6;cursor:wait}
+.btn-line{border:1px solid var(--line2);background:transparent;color:var(--tx);font-weight:600;font-size:15px;margin-top:10px}
+
+/* sucesso */
+#okBox{display:none;text-align:center;padding:22px 0 36px}
+#okBox .card{padding:26px 18px;border-color:rgba(255,45,135,.35);background:linear-gradient(180deg,rgba(255,45,135,.10),var(--card) 50%)}
+#okBox svg{width:84px;height:84px;margin:0 auto 6px;display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.pos{font-family:var(--h);font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.pos b{color:var(--pink)}
+#okBox p{color:var(--tx2);font-size:15px;margin:8px auto 0;max-width:400px}
+.lbl{font-family:var(--m);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-top:20px}
+.codigo{font-family:var(--m);font-weight:500;font-size:clamp(40px,13vw,56px);color:var(--gold);letter-spacing:2px;line-height:1.1;margin:4px 0}
+.again{margin-top:16px;background:none;border:0;color:var(--dim);font-size:13px;text-decoration:underline;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12px;color:var(--dim);text-align:center}
+footer a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- VO₂: paleta turquesa + dourado (diferente da Lista VIP) ---- */
+:root{--gold:#2fd0bf;--gold2:#6fe3d7;--goldd:rgba(47,208,191,.13);--pink:#f5c21b}
+body{background-image:radial-gradient(700px 380px at 85% -60px,rgba(47,208,191,.16),transparent 70%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)}
+.hero .ic{width:62px;height:62px;flex:none;border-radius:16px;background:var(--goldd);border:1px solid rgba(47,208,191,.45);display:flex;align-items:center;justify-content:center;font-size:32px}
+#okBox .card{border-color:rgba(47,208,191,.4);background:linear-gradient(180deg,rgba(47,208,191,.10),var(--card) 50%)}
+.preco{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:10px}
+.preco s{color:var(--mut);font-size:16px}
+.preco b{font-family:var(--h);font-size:34px;color:#f5c21b;letter-spacing:-.02em}
+#okBox .sub2{color:var(--tx2);font-size:15px;margin:8px auto 0;max-width:400px}
+.btn-wa{background:#25d366;color:#0a1424;margin-top:16px}
+.tab.ok b{background:#f5c21b}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a href="https://ajrperformance.com.br" aria-label="AJR Performance"><img src="../img/logo-full-gold.png" alt="AJR Performance" width="90" height="28"></a>
+  <span class="tag">Tenda AJR</span>
+</div></header>
+
+<main class="wrap">
+
+  <div id="formBox">
+    <section class="hero">
+      <div class="ic" aria-hidden="true">🫁</div>
+      <div>
+        <h1>Qual é o seu <em>VO₂ máx?</em></h1>
+        <p class="sub">Responda e garanta condição especial no Teste de VO₂ em Bauru.</p>
+      </div>
+    </section>
+
+    <form id="form" class="card" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-t="0"><b>1</b>Contato</button>
+        <button type="button" class="tab" data-t="1" disabled><b>2</b>Prioridades</button>
+        <button type="button" class="tab" data-t="2" disabled><b>3</b>Trabalho</button>
+      </div>
+      <div class="falta" id="falta">⏱ 3 passos rápidos · uns 20 segundos</div>
+
+      <div class="pane on" data-p="0">
+        <div class="field">
+          <label for="f_nome">Seu nome</label>
+          <input id="f_nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Ex.: Maria Souza">
+        </div>
+        <div class="field">
+          <label for="f_whats">WhatsApp</label>
+          <input id="f_whats" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="next" placeholder="(14) 99999-9999">
+        </div>
+        <button class="btn btn-gold" type="button" id="btnP0">Continuar</button>
+      </div>
+
+      <div class="pane" data-p="1">
+        <p class="q">Toque na ordem do que mais importa pra você</p>
+        <p class="qh">Errou? Toque de novo.<a id="limpar">limpar</a></p>
+        <div class="rank" id="rank"></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <p class="q">Como você trabalha hoje?</p>
+        <p class="qh">Último toque e pronto!</p>
+        <div class="chips trab">
+          <label class="chip"><input type="radio" name="trabalho" value="dono"><span>🏪 Tenho meu negócio</span></label>
+          <label class="chip"><input type="radio" name="trabalho" value="liberal"><span>🧰 Sou autônomo(a)</span></label>
+          <label class="chip"><input type="radio" name="trabalho" value="analista"><span>🏢 Trabalho em empresa</span></label>
+          <label class="chip"><input type="radio" name="trabalho" value="outro"><span>📚 Estudo / outro</span></label>
+        </div>
+        <p class="lgpd">Ao tocar numa opção, você garante a condição e autoriza contato pelo WhatsApp da AJR e dos parceiros da Tenda AJR. Exclusão a qualquer momento: (14) 99743-2182 (LGPD).</p>
+      </div>
+
+      <div class="err" id="formErr"></div>
+    </form>
+  </div>
+
+  <div id="okBox">
+    <div class="card">
+      <div class="pos">Condição <b>garantida</b> 🎉</div>
+      <div class="preco"><s id="outDe">R$ 349,90</s><b id="outPor">R$ 299,90</b></div>
+      <p class="sub2">Teste de VO₂ máx com zonas de treino e pace. Clínica Vitallitè, Bauru.</p>
+      <div class="lbl">Seu código</div>
+      <div class="codigo" id="outCodigo">—</div>
+      <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">💬 Agendar no WhatsApp</a>
+      <a class="btn btn-line" href="https://instagram.com/aldemirjr.treinador" target="_blank" rel="noopener">📸 Seguir @aldemirjr.treinador</a>
+    </div>
+    <button class="again" id="btnOutra" type="button">Cadastrar outra pessoa neste celular</button>
+  </div>
+
+</main>
+
+<footer><div class="wrap">AJR Performance · Bauru/SP · <a href="https://ajrperformance.com.br/vo2.html">Saiba mais sobre o teste</a></div></footer>
+
+<script>
+/* ===================================================================
+   CONFIGURAÇÃO
+   =================================================================== */
+const CONFIG = {
+  // Mesmo Apps Script do Desafio. Leads no Painel (/desafio/#admin), evento "Tenda AJR · Teste de VO₂ (cartão)".
+  API_URL: "https://script.google.com/macros/s/AKfycbw9OiAQEVrDEV6pGR087kBVKOTUC7BuUS95H2gK4I2EDcyH3zA08B_u28SzJRmO8fS7Kg/exec",
+  EVENTO: { id:"tenda-vo2-2026", nome:"Tenda AJR · Teste de VO₂ (cartão)", prefixo:"VO2" },
+  PRECO_DE: "R$ 349,90",
+  PRECO_POR: "R$ 299,90",
+  WHATS_AGENDA: "5514996064580",   // agendamentos
+
+  // Palavras do ranking. Os ids são as tags do Painel (rk_*), cada uma ligada a parceiros lá.
+  RANKING: [
+    { id:"rk_performance", e:"⚡", t:"Performance" },              // AJR
+    { id:"rk_saude",       e:"🩺", t:"Saúde" },                    // Salutem
+    { id:"rk_vendas",      e:"💰", t:"Vendas" },                   // g4
+    { id:"rk_importacao",  e:"✈️", t:"Importação" },               // Mori
+    { id:"rk_ia",          e:"🧠", t:"Inteligência Artificial" }   // g4 + Clutch
+  ]
+};
+
+/* ---------- utilitários ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CHAVE = "ajr_vo2tenda_" + CONFIG.EVENTO.id;
+const guardar = v => { try{ localStorage.setItem(CHAVE, v); }catch(e){} };
+const lido = () => { try{ return localStorage.getItem(CHAVE); }catch(e){ return null; } };
+function maskTel(v){
+  const d = String(v).replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"").slice(0,11);
+  if(d.length<=2) return d.length?"("+d:"";
+  if(d.length<=6) return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length<=10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+}
+function embaralhar(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+async function api(action, payload){
+  if(!CONFIG.API_URL){ await new Promise(r=>setTimeout(r,400)); return {ok:true, codigo:CONFIG.EVENTO.prefixo+"-"+String(Math.floor(Math.random()*90)+10).padStart(3,"0")}; }
+  const res = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(Object.assign({action:action}, payload||{})) });
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  const j = await res.json();
+  if(!j.ok) throw new Error(j.erro||"erro desconhecido");
+  return j;
+}
+
+/* ---------- ranking por toque ---------- */
+let ordem = [];   // ids na ordem tocada
+function montarRanking(){
+  ordem = [];
+  $("rank").innerHTML = embaralhar(CONFIG.RANKING).map(o=>
+    `<button type="button" class="rk" data-id="${esc(o.id)}" aria-pressed="false"><span class="n"></span><span class="e">${o.e}</span><span class="t">${esc(o.t)}</span></button>`).join("");
+}
+function pintar(){
+  $("rank").querySelectorAll(".rk").forEach(b=>{
+    const i = ordem.indexOf(b.dataset.id);
+    b.classList.toggle("on", i>-1);
+    b.setAttribute("aria-pressed", i>-1);
+    b.querySelector(".n").textContent = i>-1 ? i+1 : "";
+  });
+}
+$("rank").addEventListener("click", e=>{
+  const b = e.target.closest(".rk"); if(!b) return;
+  const id = b.dataset.id, i = ordem.indexOf(id);
+  if(i>-1){ ordem.splice(i); }                       // desfaz este e os seguintes
+  else {
+    ordem.push(id);
+    if(ordem.length === CONFIG.RANKING.length-1){     // o último se completa sozinho
+      const resto = CONFIG.RANKING.map(o=>o.id).find(x=>ordem.indexOf(x)<0);
+      setTimeout(()=>{ if(ordem.length===CONFIG.RANKING.length-1){ ordem.push(resto); pintar(); } }, 220);
+    }
+  }
+  pintar();
+  if(navigator.vibrate) navigator.vibrate(8);
+});
+$("limpar").addEventListener("click", ()=>{ ordem=[]; pintar(); });
+$("f_whats").addEventListener("input", e=>{ e.target.value = maskTel(e.target.value); });
+montarRanking();
+
+/* ---------- abas: respondeu, libera a próxima ---------- */
+const form = $("form");
+const FALTA = ["⏱ 3 passos rápidos · uns 20 segundos","⚡ Falta pouco · 2 de 3","🏁 Último toque!"];
+let aba = 0;
+function irPara(n){
+  aba = n;
+  form.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", +p.dataset.p===n));
+  form.querySelectorAll(".tab").forEach(t=>{
+    const k = +t.dataset.t;
+    t.classList.toggle("on", k===n);
+    t.classList.toggle("ok", k<n);
+    t.disabled = k>n;
+  });
+  $("falta").textContent = FALTA[n];
+  $("formErr").textContent = "";
+}
+form.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>{ if(!t.disabled) irPara(+t.dataset.t); }));
+const nomeOk  = () => $("f_nome").value.trim().length >= 2;
+const whatsOk = () => $("f_whats").value.replace(/\D/g,"").length >= 10;
+function tentarP0(forcar){
+  if(nomeOk() && whatsOk()){ document.activeElement && document.activeElement.blur(); irPara(1); return; }
+  if(forcar) $("formErr").textContent = !nomeOk() ? "Falta seu nome." : "Confira o WhatsApp com DDD.";
+}
+$("f_whats").addEventListener("input", ()=>{ if($("f_whats").value.replace(/\D/g,"").length===11) setTimeout(()=>tentarP0(false), 350); });
+$("f_nome").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("f_whats").focus(); } });
+$("f_whats").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); tentarP0(true); } });
+$("btnP0").addEventListener("click", ()=>tentarP0(true));
+// ranking completo → próxima aba
+new MutationObserver(()=>{
+  if(aba===1 && ordem.length===CONFIG.RANKING.length) setTimeout(()=>{ if(ordem.length===CONFIG.RANKING.length && aba===1) irPara(2); }, 450);
+}).observe($("rank"), {subtree:true, attributes:true, attributeFilter:["class"]});
+// escolheu como trabalha → envia
+form.addEventListener("change", e=>{ if(e.target.name==="trabalho") setTimeout(enviar, 250); });
+form.addEventListener("submit", e=>{ e.preventDefault(); });
+
+let enviando = false;
+async function enviar(){
+  if(enviando) return;
+  const emp = (form.querySelector('[name="trabalho"]:checked')||{}).value || "";
+  if(!nomeOk() || !whatsOk()){ irPara(0); tentarP0(true); return; }
+  if(ordem.length < CONFIG.RANKING.length){ irPara(1); $("formErr").textContent = "Complete a ordem das palavras."; return; }
+  if(!emp) return;
+  // Compatível com a planilha do Desafio:
+  // q1 = "vo2tenda" (marca o formato; o Painel lê igual à Lista VIP), q3 = dono | liberal | analista | outro (como trabalha),
+  // q4 = as 5 palavras NA ORDEM escolhida (1º|2º|...), q5 = "lancamento".
+  const dados = {
+    evento: CONFIG.EVENTO.id, prefixo: CONFIG.EVENTO.prefixo,
+    nome: $("f_nome").value.trim(), whatsapp: $("f_whats").value.trim(), cidade: "", sexo: "",
+    q1: "vo2tenda", q2: "", q3: emp,
+    q4: ordem.join("|"), q5: "lancamento",
+    consent: "sim", origem: "cartao-vo2"
+  };
+  enviando = true;
+  $("falta").textContent = "Enviando…";
+  try{
+    const r = await api("inscricao", dados);
+    const salvo = { codigo:r.codigo, nome:dados.nome.split(" ")[0] };
+    guardar(JSON.stringify(salvo)); sucesso(salvo);
+  }catch(err){
+    $("formErr").textContent = "Não foi possível enviar (" + err.message + "). Confira a internet e toque de novo.";
+    form.querySelectorAll('[name="trabalho"]').forEach(i=>i.checked=false);
+    $("falta").textContent = FALTA[2];
+  }finally{ enviando = false; }
+}
+
+function sucesso(sv){
+  $("outCodigo").textContent = sv.codigo;
+  $("outDe").textContent = CONFIG.PRECO_DE; $("outPor").textContent = CONFIG.PRECO_POR;
+  const msg = `Oi! Sou ${sv.nome||""}, passei na Tenda AJR. Quero agendar meu Teste de VO₂ por ${CONFIG.PRECO_POR}. Código ${sv.codigo}.`;
+  $("btnWa").href = "https://wa.me/" + CONFIG.WHATS_AGENDA + "?text=" + encodeURIComponent(msg);
+  $("formBox").style.display = "none";
+  $("okBox").style.display = "block";
+  window.scrollTo(0,0);
+}
+$("btnOutra").addEventListener("click", ()=>{
+  form.reset(); montarRanking(); irPara(0);
+  $("okBox").style.display = "none"; $("formBox").style.display = "block";
+  window.scrollTo(0,0);
+});
+try{ const sv = JSON.parse(lido()||"null"); if(sv && sv.codigo) sucesso(sv); }catch(e){}
+</script>
+</body>
+</html>
