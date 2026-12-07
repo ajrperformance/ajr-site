@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AJR · Painel interno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#16161a;--mute:#6b665c;--line:#e6e0d2;--gold:#C9A84C;--goldd:#8a6d1f;--dark:#08090b;--wa:#1f8f4e;--red:#b42318;--soft:#faf8f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;margin:4px 0 4px}h3{font-size:18px}
+.hidden{display:none!important}
+input,select,textarea{width:100%;font:16px "Space Grotesk",sans-serif;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:110px;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;font:600 15px "Space Grotesk";text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.pri{background:var(--dark);border-color:var(--dark);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#08090b}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn.del{color:var(--red)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:#fff;border-top:4px solid var(--gold);border-radius:10px;padding:28px;width:min(380px,100%);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.lbox h1{font-size:28px}.lbox p{color:var(--mute);margin:4px 0 12px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+/* app */
+header{background:var(--dark);color:#f0ede8;position:sticky;top:0;z-index:10}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(4vw,14px)}
+.top h1{font-size:20px}.top h1 span{color:var(--gold)}.top small{color:#bdb6a8}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,14px)}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#d8d2c5;font:600 15px "Space Grotesk";padding:10px 12px;min-height:44px;cursor:pointer}
+nav button[aria-current=true]{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 70px}
+.lead{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.check{list-style:none;padding:0;margin:0}.check li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--gold)}
+.check small{display:block;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font:700 clamp(24px,4vw,32px) "Chakra Petch"}.kpi span{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:#f1ece0;color:#4a4334;white-space:nowrap}
+.pill.cat{background:#efe4c4}.pill.late{background:#fde2df;color:var(--red)}
+.list .item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list .item:hover{background:var(--soft)}
+.item .nm{font-weight:600}.item .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13px;color:var(--mute)}
+.msg{white-space:pre-wrap;background:var(--soft);border-left:3px solid var(--gold);padding:12px;border-radius:4px;font-size:15px}
+.miss{background:#fff1c9;border-radius:3px;padding:0 3px}
+.when{font-size:13px;color:var(--goldd);margin:2px 0 8px}
+.tabs2{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs2 button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:500 14px "Space Grotesk";min-height:38px;cursor:pointer}
+.tabs2 button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+.bar{height:8px;background:#efe9dc;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.day{border-bottom:1px solid var(--line);padding:10px 0}.day summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.act{font-size:14px;padding:4px 0;color:#333}.act time{color:var(--mute);margin-right:6px}
+.empty{color:var(--mute);padding:14px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;border:1px solid var(--gold);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:12px;padding:0;width:min(640px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:18px;overflow:auto;max-height:92vh}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:600px){.top small{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lbox" id="lform">
+    <h1>Painel AJR</h1>
+    <p>Acesso interno da equipe.</p>
+    <label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none" required>
+    <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" required>
+    <div style="margin-top:14px"><button class="btn pri" style="width:100%" type="submit">Entrar</button></div>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+<header>
+  <div class="top"><h1>Painel <span>AJR</span></h1><div class="row"><small id="who"></small><button class="btn sm" id="out">Sair</button></div></div>
+  <nav id="nav" aria-label="Menu"></nav>
+</header>
+<main id="main"></main>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app=initializeApp({apiKey:"AIzaSyAIGjRV322Y9wet7BnoefKcosGycWIfBZ0",authDomain:"avaliacao-fisica-9585b.firebaseapp.com",projectId:"avaliacao-fisica-9585b",storageBucket:"avaliacao-fisica-9585b.firebasestorage.app",messagingSenderId:"489452702873",appId:"1:489452702873:web:9e4882f24a619bd082fc08"},'adm');
+const auth=getAuth(app),fs=getFirestore(app);
+const DOM='@adm.ajrperformance.com.br';
+const ADMIN='aldemir'+DOM;
+const REVIEW='https://g.page/r/CRlJqGtGVVMVEAE/review';
+const SIG='\n\nDani | AJR Performance';
+const S=[
+{id:'hoje',t:'Hoje',kind:'rotina'},
+{id:'posvenda',t:'Pós-venda',lead:'No dia seguinte a cada consulta, avaliação ou teste.',m:[
+ {h:'Pós-consulta + avaliação no Google',w:'Dia seguinte ao atendimento',x:`Oi, {nome}! Aqui é a Dani, da AJR. Como você está depois do atendimento de ontem?\n\nSe ficou alguma dúvida sobre o relatório, me conta que eu passo para o Aldemir.\n\nE se puder deixar sua avaliação no Google, ajuda muito a gente: ${REVIEW}`},
+ {h:'Lembrete de avaliação no Google',w:'3 dias depois, se não avaliou',x:`Oi, {nome}! Passando só para lembrar da avaliação no Google, leva 1 minutinho e ajuda outros atletas a conhecerem a AJR: ${REVIEW}\n\nObrigada!`}]},
+{id:'cobranca',t:'Cobrança',lead:'Régua: 3 dias antes, no dia, 2 dias depois e 5 dias depois.',m:[
+ {h:'3 dias antes',w:'D-3',x:`Oi, {nome}! Tudo bem? Passando para lembrar que o {plano} vence dia {data}.\n\nLink para pagamento: {link}\n\nQualquer dúvida, é só chamar.`},
+ {h:'No dia do vencimento',w:'D0',x:`Oi, {nome}! Hoje é o vencimento do {plano}.\n\nLink: {link}\n\nObrigada!`},
+ {h:'2 dias de atraso',w:'D+2',x:`Oi, {nome}! O pagamento do {plano}, que venceu dia {data}, ainda não apareceu aqui. Consegue ver hoje?\n\nLink: {link}\n\nSe já pagou, me manda o comprovante que eu dou baixa.`},
+ {h:'5 dias de atraso',w:'D+5 · contato pessoal',x:`Oi, {nome}, tudo bem? O {plano} está em aberto desde {data}. Para o seu treino no app não ficar pausado, preciso regularizar até amanhã.\n\nPrefere que eu mande o link de novo ou paga por Pix?`}]},
+{id:'acomp',t:'Acompanhamento',lead:'A cada 15 dias: alunos dentro dos 90 dias da avaliação e AJR Online.',m:[
+ {h:'Check-in da quinzena',w:'A cada 15 dias',x:`Oi, {nome}! Check-in da quinzena: como estão os treinos?\n\nMe conta em 1 minuto: {link}\nSe preferir, responde aqui mesmo: quantas vezes treinou, como se sentiu e se teve alguma dor.\n\nSe tiver dúvida técnica, eu passo para o Aldemir.`},
+ {h:'Renovação do Performance',w:'Dia 75 do ciclo de 90 dias',x:`Oi, {nome}! Seu ciclo de 90 dias do AJR Performance termina dia {data}. O Aldemir já está olhando sua evolução para o próximo bloco.\n\nQuer garantir a continuidade? Te passo as opções.`},
+ {h:'Lembrete da reavaliação',w:'Perto do dia 45',x:`Oi, {nome}! Está chegando a hora da sua reavaliação, que já está incluída no seu plano. Qual dia fica melhor para você? Tenho horário {data}.`}]},
+{id:'p2027',t:'Projeto 2027',lead:'Reativação de ex-alunos e ex-avaliados. Dezembro é o último mês do AJR Online por R$ 79,90.',m:[
+ {h:'Ex-aluno (treino / Online / Performance)',w:'Até 31/12',x:`Oi, {nome}! Aqui é a Dani, da AJR Performance, equipe do Aldemir.\n\nMuita coisa mudou desde o seu último ciclo com a gente: o teste agora é feito com ventilometria, o relatório ficou mais completo, com gráficos, e o treino e a avaliação ficam no app Clutch.\n\nEstamos montando o Projeto 2027 para quem quer começar o ano já com plano. E dezembro é o último mês para entrar no AJR Online por R$ 79,90.\n\nQuer que eu te explique como funciona?`},
+ {h:'Ex-avaliado (só fez avaliação)',w:'Até 31/12',x:`Oi, {nome}! Aqui é a Dani, da AJR Performance. Já faz um tempo da sua avaliação com o Aldemir.\n\nPara 2027, a gente evoluiu bastante: teste com ventilometria, relatório novo com gráficos e acompanhamento pelo app Clutch. Uma reavaliação mostra exatamente o quanto você mudou e onde focar no ano.\n\nE quem quiser seguir com treino, dezembro é o último mês para entrar no AJR Online por R$ 79,90. Posso te mandar os horários?`}]},
+{id:'engaj',t:'Engajados',lead:'Quem interagiu e não fechou. Começar por quem tem 3 pontos ou mais.',kind:'pontos',m:[
+ {h:'Pediu valor ou horário e não fechou',w:'3 pontos',x:`Oi, {nome}! Aqui é a Dani, da AJR. Você chegou a pedir informações sobre o {plano} com a gente. Ainda faz sentido para você?\n\nTenho horários {data}. Se ajudar, te mando os valores e as formas de pagamento.`},
+ {h:'Clicou no e-mail',w:'3 pontos',x:`Oi, {nome}! Aqui é a Dani, da AJR Performance. Vi que você se interessou pelo nosso e-mail sobre o teste de VO₂ máx.\n\nQuer que eu veja um horário para você? O teste leva de 40 a 60 min, na Clínica Vitallitè, e você sai com suas zonas de treino e pace.`},
+ {h:'Respondeu story, enquete ou comentou',w:'2 pontos',x:`Oi, {nome}! Aqui é a Dani, da AJR. Vi que você interagiu com nosso conteúdo sobre {assunto}.\n\nSe quiser saber como isso funciona no seu treino, o Aldemir faz isso na avaliação. Posso te explicar?`}]},
+{id:'rapidas',t:'Respostas rápidas',lead:'Para responder dúvidas do dia a dia.',m:[
+ {h:'Valores',w:'Quando perguntam preço',x:`Oi, {nome}! Nossos serviços:\n\n• Teste de VO₂ máx: R$ 349,90 em até 3x (40 a 60 min)\n• AJR Performance (avaliação completa + treino + 90 dias de acompanhamento): a partir de R$ 450 em até 3x\n• AJR Online (treino remoto pelo app): R$ 79,90/mês, sem fidelidade\n• Performance Day (grupos, mín. 10 pessoas): a partir de R$ 179,90 por atleta\n\nQual combina mais com o que você procura?`},
+ {h:'Endereço',w:'Ao agendar',x:`Fica na Clínica Vitallitè: Rua Gérson França, 18-28, Jd. Estoril, Bauru.\n\nTe espero {data}!`},
+ {h:'Preparo para o teste',w:'Ao confirmar o teste · confirmar texto com o Aldemir',x:`Oi, {nome}! Para o teste {data}:\n\n• venha com roupa e tênis de treino\n• evite treino intenso nas 24 horas anteriores\n• faça uma refeição leve até 2 horas antes\n• se tiver relógio ou cinta cardíaca, traga\n\nQualquer dúvida, me chama!`},
+ {h:'Formas de pagamento',w:'Quando perguntam',x:`Pode ser por Pix ou cartão em até 3x sem juros, pelo link que eu te envio.`},
+ {h:'Passar para o Aldemir',w:'Dúvida técnica · colocar etiqueta Técnico – Aldemir',x:`Boa pergunta! Vou passar para o Aldemir, ele te responde {data}.`},
+ {h:'Confirmação de véspera',w:'Dia anterior ao atendimento',x:`Oi, {nome}! Confirmando seu horário {data} na Clínica Vitallitè. Posso confirmar?`}]},
+{id:'parc',t:'Parcerias',lead:'Patrocínio da Tenda e fisioterapeuta para dividir a sala.',m:[
+ {h:'Patrocínio da Tenda AJR',w:'Empresas de Bauru e região',x:`Oi, {nome}! Sou a Danielle, da AJR Performance.\n\nLevamos a Tenda AJR às provas de corrida de Bauru e região, com avaliação e testes no local. Temos cotas de patrocínio a partir de R$ 220/mês, com a marca na tenda, nas redes e no material dos eventos.\n\nPosso te mandar a apresentação?`},
+ {h:'Resposta a fisioterapeuta interessado',w:'Quem chamar pelo anúncio do Marketplace',x:`Oi, {nome}! Obrigada pelo interesse na sala. Ela fica dentro da Clínica Vitallitè, no Jd. Estoril, e é usada por período (manhã ou tarde), nos dias que você escolher, a partir de R$ 300/mês por um período semanal.\n\nVocê tem CREFITO ativo? Se quiser, marcamos uma visita {data}.`},
+ {h:'Texto do anúncio no Marketplace',w:'Copiar e colar no Facebook · Imóveis para alugar',copy:true,x:`Sala para fisioterapeuta – meio período – Jd. Estoril, Bauru\n\nSala montada para atendimento dentro da Clínica Vitallitè (Rua Gérson França, Jd. Estoril), dividida com a AJR Performance (avaliação física e teste de VO₂ máx).\n\n• Uso por período (manhã ou tarde), nos dias da semana que você escolher\n• Clínica com recepção e estrutura de saúde\n• Público ativo: corredores, atletas e alunos de treino, com possibilidade de encaminhamento entre os profissionais\n\nRequisito: fisioterapeuta com CREFITO ativo.\nA partir de R$ 300/mês (1 período por semana).\nInteressados, chamem no WhatsApp (14) 99743-2182.`}]}
+];
+const ROT={dia:[
+ ['WhatsApp na abertura','Responder tudo, etiquetar, passar técnico ao Aldemir'],
+ ['Pós-venda de ontem','Mensagem + avaliação no Google para cada atendido ontem'],
+ ['Cobrança','Quem vence em 3 dias, hoje, atrasados 2 e 5 dias'],
+ ['Financeiro no Clutch','Lançar entradas e saídas do dia'],
+ ['Confirmação de amanhã','Confirmar todos os horários do dia seguinte'],
+ ['WhatsApp no fechamento','Nenhuma conversa sem etiqueta']],
+ foco:{'Dia 1':['Acompanhamento quinzenal (avaliação + Online)','Renovações: quem está no dia 75'],'Dia 2':['Projeto 2027: 10 ex-alunos ou ex-avaliados'],'Dia 3':['Engajados: 10 contatos com 3+ pontos (Instagram, e-mail, WhatsApp antigo)'],'Dia 4':['Parcerias: 3 empresas para a Tenda','Respostas do anúncio da sala (Marketplace)','Post da semana no Google','Resumo da semana para o Aldemir']}};
+const PTS=[['Pediu valor ou horário (DM ou WhatsApp) e não fechou',3],['Clicou no e-mail',3],['Respondeu story, enquete ou caixinha',2],['Comentou com pergunta, salvou ou compartilhou',2],['Abriu 2 ou mais e-mails',1],['Só curtiu ou visualizou',0]];
+
+
+const CATS=['Cliente ativo','Lead','Ex-aluno','Ex-avaliado','Engajado (Instagram/e-mail)','Parceiro','Patrocinador','Fisioterapeuta','Fornecedor','Outro'];
+const STATUS=['Novo','Contatado','Respondeu','Interessado','Agendado','Fechado','Sem interesse','Retornar depois'];
+const ORIG=['Instagram','WhatsApp antigo','E-mail','Tenda / evento','Indicação','Google','Marketplace','Clutch','Outro'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const hora=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const wd=s=>{const [y,m,d]=s.split('-').map(Number);return WD[new Date(y,m-1,d).getDay()]};
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+const userName=e=>(e||'').split('@')[0].replace(/^./,c=>c.toUpperCase());
+
+let ME='',isAdmin=false,view='hoje',subs=[];
+let CONT=[],ACTS=[],MODS={},CHK={},TPL={sec:'posvenda',cid:''};
+let filt={cat:'',st:'',q:''};let repDays=7;
+
+/* ---------- login ---------- */
+$('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';
+ const u=$('lu').value.trim().toLowerCase();const email=u.includes('@')?u:u+DOM;
+ try{await signInWithEmailAndPassword(auth,email,$('lp').value)}catch(err){$('lerr').textContent='Usuário ou senha incorretos.'}});
+$('out').addEventListener('click',()=>signOut(auth));
+onAuthStateChanged(auth,u=>{
+ subs.forEach(f=>f());subs=[];
+ if(!u){$('app').classList.add('hidden');$('login').classList.remove('hidden');return}
+ ME=userName(u.email);isAdmin=u.email===ADMIN;
+ $('who').textContent=ME;$('login').classList.add('hidden');$('app').classList.remove('hidden');
+ if(isAdmin&&location.hash==='')view='relatorio';
+ start();
+});
+function start(){
+ const err=e=>{console.error(e);toast('Sem permissão para ler os dados. Confira as regras do Firebase.')};
+ subs.push(onSnapshot(collection(fs,'adm_contatos'),s=>{CONT=s.docs.map(d=>({id:d.id,...d.data()}));render()},err));
+ subs.push(onSnapshot(collection(fs,'adm_modelos'),s=>{MODS={};s.docs.forEach(d=>MODS[d.id]=d.data());if(view==='mensagens'&&!editing)render()},err));
+ subs.push(onSnapshot(query(collection(fs,'adm_atividades'),where('data','>=',addDays(today(),-90))),s=>{ACTS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.data+a.hora)<(b.data+b.hora)?1:-1);render()},err));
+ subs.push(onSnapshot(collection(fs,'adm_checklist'),s=>{CHK={};s.docs.forEach(d=>CHK[d.id]=d.data());render()},err));
+ render();
+}
+async function logAct(tipo,desc,c){
+ try{await addDoc(collection(fs,'adm_atividades'),{data:today(),hora:hora(),tipo,desc,por:ME,contatoId:c?.id||'',contatoNome:c?.nome||'',categoria:c?.cat||''})}catch(e){toast('Não salvou a atividade')}
+}
+
+/* ---------- navegação ---------- */
+const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['mensagens','Mensagens'],['relatorio','Relatório']];
+function renderNav(){$('nav').innerHTML=VIEWS.filter(v=>v[0]!=='relatorio'||isAdmin).map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===view}">${v[1]}</button>`).join('')}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;editing=null;history.replaceState(null,'','#'+view);render();scrollTo(0,0)});
+{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
+let editing=null;
+function render(){if(!ME)return;renderNav();if(view==='relatorio'&&!isAdmin)view='hoje';
+ $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():vRelatorio()}
+
+/* ---------- HOJE ---------- */
+function vHoje(){
+ const t=today();const ck=CHK[t]||{};const it=ck.itens||{};const foco=ck.foco||'Dia 1';
+ const li=(k,a,b)=>`<li><input type="checkbox" id="c-${k}" data-chk="${k}" data-lbl="${esc(a)}" ${it[k]?.feito?'checked':''}><label for="c-${k}" style="margin:0;color:var(--ink);font-size:16px">${esc(a)}${b?'<small>'+esc(b)+'</small>':''}${it[k]?.feito?`<small>Feito às ${esc(it[k].hora)} por ${esc(it[k].por)}</small>`:''}</label></li>`;
+ const extras=ck.extras||[];
+ const due=CONT.filter(c=>c.prox&&c.prox<=t&&!['Fechado','Sem interesse'].includes(c.st)).sort((a,b)=>a.prox<b.prox?-1:1);
+ const hojeA=ACTS.filter(a=>a.data===t);
+ const total=ROT.dia.length+ROT.foco[foco].length+extras.length;const feitos=Object.values(it).filter(x=>x.feito).length;
+ return `<h2>Hoje, ${br(t)} (${wd(t)})</h2><p class="lead">Checklist do dia e contatos que estão para hoje.</p>
+ <div class="kpis"><div class="kpi"><b>${feitos}/${total}</b><span>tarefas feitas</span></div><div class="kpi"><b>${hojeA.filter(a=>a.tipo==='mensagem').length}</b><span>mensagens enviadas</span></div><div class="kpi"><b>${due.length}</b><span>contatos para hoje</span></div></div>
+ <div class="grid2">
+ <section class="card"><h3>Todo dia</h3><ul class="check">${ROT.dia.map((r,i)=>li('d'+i,r[0],r[1])).join('')}</ul></section>
+ <section class="card"><h3>Foco do dia</h3><label for="foco">Dia da semana de trabalho</label><select id="foco">${Object.keys(ROT.foco).map(k=>`<option ${k===foco?'selected':''}>${k}</option>`).join('')}</select>
+ <ul class="check">${ROT.foco[foco].map((r,i)=>li('f'+foco.slice(-1)+i,r)).join('')}${extras.map((x,i)=>li('x'+i,x)).join('')}</ul>
+ <form id="addx" class="row" style="margin-top:10px"><input id="xt" placeholder="Outra tarefa de hoje" style="flex:1"><button class="btn sm" type="submit">Adicionar</button></form></section>
+ </div>
+ <section class="card"><h3>Contatos para hoje</h3>${due.length?`<div class="list">${due.map(itemHTML).join('')}</div>`:'<p class="empty">Nenhum contato agendado para hoje.</p>'}</section>
+ <section class="card"><h3>Mensal</h3><ul class="check"><li>Dia 1 a 5: fechamento no Clutch com o Aldemir</li><li>Dia 10: G4 e Mori (pagamento + relatório da Tenda) e lançar R$ 230 da Salutem</li></ul></section>`;
+}
+async function saveChk(patch){const t=today();const cur=CHK[t]||{};const data={...cur,...patch,data:t};CHK[t]=data;try{await setDoc(doc(fs,'adm_checklist',t),data)}catch(e){toast('Não salvou o checklist')}}
+
+/* ---------- CONTATOS ---------- */
+function itemHTML(c){const t=today();const late=c.prox&&c.prox<t;
+ return `<div class="item" data-open="${esc(c.id)}"><div><div class="nm">${esc(c.nome)}</div><div class="meta"><span class="pill cat">${esc(c.cat)}</span><span class="pill">${esc(c.st)}</span>${c.pts?`<span>${esc(c.pts)} pts</span>`:''}${c.org?`<span>${esc(c.org)}</span>`:''}</div></div>
+ <div style="text-align:right">${c.prox?`<span class="pill ${late?'late':''}">${c.prox===t?'hoje':br(c.prox)}</span>`:''}</div></div>`}
+function vContatos(){
+ const q=filt.q.toLowerCase();
+ const L=CONT.filter(c=>(!filt.cat||c.cat===filt.cat)&&(!filt.st||c.st===filt.st)&&(!q||(c.nome||'').toLowerCase().includes(q)||(c.tel||'').includes(q))).sort((a,b)=>(a.prox||'9999')<(b.prox||'9999')?-1:1);
+ const byCat=CATS.map(k=>[k,CONT.filter(c=>c.cat===k).length]).filter(x=>x[1]);
+ return `<div class="row" style="justify-content:space-between"><div><h2>Contatos</h2><p class="lead">${CONT.length} cadastrados. Clique num nome para abrir, mudar status e mandar mensagem.</p></div><button class="btn gold" data-new="1">+ Novo contato</button></div>
+ <div class="tabs2"><button data-fc="" aria-pressed="${!filt.cat}">Todos</button>${byCat.map(x=>`<button data-fc="${esc(x[0])}" aria-pressed="${filt.cat===x[0]}">${esc(x[0])} (${x[1]})</button>`).join('')}</div>
+ <div class="form" style="margin-bottom:8px"><div><label for="fq">Buscar</label><input id="fq" value="${esc(filt.q)}" placeholder="nome ou telefone"></div><div><label for="fst">Status</label><select id="fst"><option value="">Todos</option>${STATUS.map(s=>`<option ${s===filt.st?'selected':''}>${s}</option>`).join('')}</select></div></div>
+ <section class="card">${L.length?`<div class="list">${L.map(itemHTML).join('')}</div>`:'<p class="empty">Nenhum contato com esse filtro.</p>'}</section>`;
+}
+function opts(a,v){return a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}
+function openContact(id){
+ const c=id?CONT.find(x=>x.id===id):{nome:'',tel:'',cat:'Lead',st:'Novo',org:'',pts:'',prox:today(),obs:''};if(!c)return;
+ const hist=id?ACTS.filter(a=>a.contatoId===id):[];
+ const secs=S.filter(s=>s.m);
+ $('dlgc').innerHTML=`<div class="dlg-h"><h3>${id?esc(c.nome):'Novo contato'}</h3><button class="btn sm" data-close="1">Fechar</button></div>
+ <form id="cform" class="form"><div><label for="cn">Nome</label><input id="cn" required value="${esc(c.nome)}"></div>
+ <div><label for="ct">WhatsApp com DDD</label><input id="ct" inputmode="tel" value="${esc(c.tel)}"></div>
+ <div><label for="cc">Classificação</label><select id="cc">${opts(CATS,c.cat)}</select></div>
+ <div><label for="cs">Status</label><select id="cs">${opts(STATUS,c.st)}</select></div>
+ <div><label for="co">Origem</label><select id="co"><option value=""></option>${opts(ORIG,c.org)}</select></div>
+ <div><label for="cp">Pontos (engajado)</label><select id="cp"><option value=""></option>${opts(['0','1','2','3','4','5','6'],String(c.pts||''))}</select></div>
+ <div><label for="cx">Próximo contato</label><input id="cx" type="date" value="${esc(c.prox)}"></div>
+ <div style="grid-column:1/-1"><label for="cb">Observações</label><textarea id="cb" style="min-height:70px">${esc(c.obs)}</textarea></div>
+ <div class="row" style="grid-column:1/-1;margin-top:10px"><button class="btn pri" type="submit">Salvar</button>${id?'<button class="btn del" type="button" data-delc="1">Excluir</button>':''}</div></form>
+ ${id?`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Enviar mensagem</h3>
+ <div class="form"><div><label for="ms">Aba</label><select id="ms">${secs.map(s=>`<option value="${s.id}">${esc(s.t)}</option>`).join('')}</select></div><div><label for="mm">Modelo</label><select id="mm"></select></div></div>
+ <div class="msg" id="mprev" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><a class="btn wa" id="msend" target="_blank" rel="noopener" href="#">Abrir no WhatsApp</a></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Histórico</h3>${hist.length?hist.map(a=>`<div class="act"><time>${br(a.data)} ${esc(a.hora)}</time>${esc(a.por)}: ${esc(a.desc)}</div>`).join(''):'<p class="empty">Sem registros ainda.</p>'}`:''}`;
+ $('dlg').dataset.id=id||'';$('dlg').showModal();
+ if(id){const fillM=()=>{const s=S.find(x=>x.id===$('ms').value);const L=msgs(s);$('mm').innerHTML=L.map((m,i)=>`<option value="${i}">${esc(m.h)}</option>`).join('');prev()};
+  const prev=()=>{const s=S.find(x=>x.id===$('ms').value);const m=msgs(s)[+$('mm').value||0];if(!m)return;const v={nome:(c.nome||'').split(' ')[0],plano:'',data:'',link:'',assunto:''};$('mprev').innerHTML=fill(m.x+(m.copy?'':SIG),v,true);$('msend').href=waUrl(fill(m.x+(m.copy?'':SIG),v,false),c.tel);$('msend').dataset.h=m.h};
+  $('ms').onchange=fillM;$('mm').onchange=prev;fillM();
+  $('msend').onclick=async()=>{await logAct('mensagem','Mensagem: '+$('msend').dataset.h,c);if(c.st==='Novo')await updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}}
+}
+$('dlg').addEventListener('click',async e=>{
+ if(e.target.dataset.close||e.target===$('dlg'))$('dlg').close();
+ if(e.target.dataset.delc){const id=$('dlg').dataset.id;const c=CONT.find(x=>x.id===id);$('dlgc').querySelector('[data-delc]').outerHTML='<span>Excluir mesmo?</span><button class="btn del" type="button" data-delc2="1">Sim, excluir</button>';return}
+ if(e.target.dataset.delc2){const id=$('dlg').dataset.id;const c=CONT.find(x=>x.id===id);try{await deleteDoc(doc(fs,'adm_contatos',id));await logAct('contato','Excluiu contato',c);$('dlg').close();toast('Excluído')}catch(err){toast('Não excluiu')}}
+});
+$('dlg').addEventListener('submit',async e=>{if(e.target.id!=='cform')return;e.preventDefault();
+ const id=$('dlg').dataset.id;const old=id?CONT.find(x=>x.id===id):null;
+ const data={nome:$('cn').value.trim(),tel:$('ct').value.trim(),cat:$('cc').value,st:$('cs').value,org:$('co').value,pts:$('cp').value,prox:$('cx').value,obs:$('cb').value.trim(),atual:today(),por:ME};
+ try{if(id){await updateDoc(doc(fs,'adm_contatos',id),data);if(old.st!==data.st)await logAct('status',`Status: ${old.st} → ${data.st}`,{id,...data});else await logAct('contato','Atualizou contato',{id,...data})}
+ else{data.criado=today();const r=await addDoc(collection(fs,'adm_contatos'),data);await logAct('contato','Cadastrou contato ('+data.cat+')',{id:r.id,...data})}
+ $('dlg').close();toast('Salvo')}catch(err){toast('Não salvou: confira a conexão')}});
+
+/* ---------- MENSAGENS ---------- */
+function keyOf(s,i){return s.id+'-'+i}
+function msgs(s){const base=(s.m||[]).map((m,i)=>{const k=keyOf(s,i);const c=MODS[k];return c?{...m,h:c.h||m.h,w:c.w??m.w,x:c.x||m.x,k,edited:true}:{...m,k}});
+ const extra=Object.keys(MODS).filter(k=>MODS[k].sec===s.id&&MODS[k].novo).sort((a,b)=>(MODS[a].ts||0)-(MODS[b].ts||0)).map(k=>({...MODS[k],k,novo:true}));return base.concat(extra)}
+function fill(x,v,html){let t=x;if(!v.link)t=t.split('\n').filter(l=>!l.includes('{link}')).join('\n');if(!v.assunto)t=t.replace(' sobre {assunto}','');
+ const out=html?esc(t):t;return out.replace(/\{(\w+)\}/g,(m,k)=>v[k]?(html?esc(v[k]):v[k]):(html?'<span class="miss">'+k+'</span>':(k==='nome'?'':m))).replace(/Oi, !/g,'Oi!')}
+function phone(t){let d=String(t||'').replace(/\D/g,'');if(!d)return'';if(d.length<=11)d='55'+d;return d}
+function waUrl(text,t){return'https://wa.me/'+phone(t)+'?text='+encodeURIComponent(text)}
+const FV={plano:'AJR Online',data:'',link:'',assunto:''};
+function vMensagens(){
+ const secs=S.filter(s=>s.m);const s=secs.find(x=>x.id===TPL.sec)||secs[0];const c=CONT.find(x=>x.id===TPL.cid);
+ const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};
+ const card=m=>{if(editing===m.k)return `<article class="card" data-k="${esc(m.k)}"><h3>Editando</h3><label for="eh">Título</label><input id="eh" value="${esc(m.h)}"><label for="ew">Quando usar</label><input id="ew" value="${esc(m.w)}"><label for="ex">Mensagem</label><textarea id="ex" style="min-height:220px">${esc(m.x)}</textarea><p class="lead" style="font-size:13px;margin-top:6px">Use {nome}, {plano}, {data}, {link} e {assunto}. A assinatura entra sozinha.</p><div class="row"><button class="btn pri" data-m="save">Salvar</button><button class="btn" data-m="cancel">Cancelar</button>${m.edited?'<button class="btn" data-m="reset">Voltar ao original</button>':''}${m.novo?'<button class="btn del" data-m="del">Apagar</button>':''}</div></article>`;
+  const sig=m.copy?'':SIG;return `<article class="card"><h3>${esc(m.h)}${m.edited?' <span class="pill">editada</span>':''}${m.novo?' <span class="pill">nova</span>':''}</h3><div class="when">${esc(m.w)}</div><div class="msg">${fill(m.x+sig,v,true)}</div>
+  <div class="row" style="margin-top:10px">${m.copy?'':`<a class="btn wa" data-k="${esc(m.k)}" data-m="wa" href="${esc(waUrl(fill(m.x+sig,v,false),c?.tel))}" target="_blank" rel="noopener">Abrir no WhatsApp</a>`}<button class="btn" data-k="${esc(m.k)}" data-m="copy">Copiar</button><button class="btn" data-k="${esc(m.k)}" data-m="edit">Editar</button></div></article>`};
+ return `<h2>Mensagens</h2><p class="lead">Escolha o contato, o modelo e envie. Cada envio fica registrado no histórico do contato.</p>
+ <section class="card"><div class="form"><div><label for="tc">Contato</label><select id="tc"><option value="">(sem contato: escolher no WhatsApp)</option>${CONT.slice().sort((a,b)=>(a.nome||'')<(b.nome||'')?-1:1).map(x=>`<option value="${esc(x.id)}" ${x.id===TPL.cid?'selected':''}>${esc(x.nome)} · ${esc(x.cat)}</option>`).join('')}</select></div>
+ <div><label for="tp">Plano / serviço</label><select id="tp">${opts(['AJR Online','AJR Performance','Teste de VO₂ máx','Personal','Performance Day'],FV.plano)}</select></div>
+ <div><label for="td">Data / horário</label><input id="td" value="${esc(FV.data)}" placeholder="ex.: 10/12 às 18h"></div><div><label for="tl">Link</label><input id="tl" value="${esc(FV.link)}" placeholder="pagamento, check-in…"></div><div><label for="ta">Assunto</label><input id="ta" value="${esc(FV.assunto)}" placeholder="story, prova…"></div></div></section>
+ <div class="tabs2">${secs.map(x=>`<button data-sec="${x.id}" aria-pressed="${x.id===s.id}">${esc(x.t)}</button>`).join('')}</div>
+ <p class="lead">${esc(s.lead)}</p>${s.kind==='pontos'?`<section class="card"><h3>Pontuação (últimos 90 dias)</h3><table>${PTS.map(p=>`<tr><td>${esc(p[0])}</td><td class="num">${p[1]}</td></tr>`).join('')}</table></section>`:''}
+ ${msgs(s).map(card).join('')}<button class="btn" style="width:100%;border-style:dashed" data-m="new">+ Nova mensagem nesta aba</button>`;
+}
+
+/* ---------- RELATÓRIO ---------- */
+function vRelatorio(){
+ const t=today();const days=[...Array(repDays)].map((_,i)=>addDays(t,-i));const from=days[days.length-1];
+ const A=ACTS.filter(a=>a.data>=from);
+ const cnt=(arr,f)=>arr.filter(f).length;
+ const funnel=STATUS.map(s=>[s,cnt(CONT,c=>c.st===s)]);const fmax=Math.max(1,...funnel.map(x=>x[1]));
+ const cats=CATS.map(k=>[k,cnt(CONT,c=>c.cat===k)]).filter(x=>x[1]);
+ const dayRow=d=>{const a=A.filter(x=>x.data===d);const ck=CHK[d]||{};const it=ck.itens||{};const tot=ROT.dia.length+(ROT.foco[ck.foco||'Dia 1']||[]).length+(ck.extras||[]).length;const f=Object.values(it).filter(x=>x.feito).length;
+  return `<details class="day"><summary><b>${br(d)} (${wd(d)})</b><span>${f}/${tot} tarefas · ${cnt(a,x=>x.tipo==='mensagem')} mensagens · ${cnt(a,x=>x.tipo==='status')} status · ${cnt(a,x=>x.desc&&x.desc.startsWith('Cadastrou'))} novos</span></summary>
+  ${Object.entries(it).filter(x=>x[1].feito).map(x=>`<div class="act"><time>${esc(x[1].hora)}</time>✓ ${esc(x[1].lbl||x[0])}</div>`).join('')}
+  ${a.length?a.map(x=>`<div class="act"><time>${esc(x.hora)}</time>${esc(x.por)}: ${esc(x.desc)}${x.contatoNome?' · <b>'+esc(x.contatoNome)+'</b>':''}</div>`).join(''):'<div class="act">Sem atividades registradas.</div>'}</details>`};
+ return `<div class="row" style="justify-content:space-between"><div><h2>Relatório da equipe</h2><p class="lead">O que foi feito em cada dia. Clique no dia para ver os detalhes.</p></div>
+ <div class="tabs2">${[7,15,30].map(n=>`<button data-rd="${n}" aria-pressed="${n===repDays}">${n} dias</button>`).join('')}</div></div>
+ <div class="kpis"><div class="kpi"><b>${cnt(A,x=>x.tipo==='mensagem')}</b><span>mensagens em ${repDays} dias</span></div><div class="kpi"><b>${cnt(A,x=>x.desc&&x.desc.startsWith('Cadastrou'))}</b><span>contatos novos</span></div><div class="kpi"><b>${cnt(A,x=>x.tipo==='status'&&/→ Agendado/.test(x.desc))}</b><span>agendamentos</span></div><div class="kpi"><b>${cnt(A,x=>x.tipo==='status'&&/→ Fechado/.test(x.desc))}</b><span>fechamentos</span></div></div>
+ <section class="card"><h3>Dia a dia</h3>${days.map(dayRow).join('')}</section>
+ <div class="grid2"><section class="card"><h3>Funil (todos os contatos)</h3><table>${funnel.map(x=>`<tr><td>${esc(x[0])}</td><td style="width:45%"><div class="bar"><i style="width:${x[1]/fmax*100}%"></i></div></td><td class="num">${x[1]}</td></tr>`).join('')}</table></section>
+ <section class="card"><h3>Por classificação</h3>${cats.length?`<table>${cats.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${x[1]}</td></tr>`).join('')}</table>`:'<p class="empty">Nenhum contato ainda.</p>'}</section></div>`;
+}
+
+/* ---------- eventos ---------- */
+$('main').addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.chk){const it={...((CHK[today()]||{}).itens||{})};it[t.dataset.chk]={feito:t.checked,hora:hora(),por:ME,lbl:t.dataset.lbl};await saveChk({itens:it});if(t.checked)logAct('tarefa','Concluiu: '+t.dataset.lbl)}
+ if(t.id==='foco'){await saveChk({foco:t.value})}
+ if(t.id==='fst'){filt.st=t.value;render()}
+ if(t.id==='tc'){TPL.cid=t.value;render()}
+ if(['tp','td','tl','ta'].includes(t.id)){FV[{tp:'plano',td:'data',tl:'link',ta:'assunto'}[t.id]]=t.value;render()}
+});
+$('main').addEventListener('input',e=>{if(e.target.id==='fq'){filt.q=e.target.value;const p=e.target.selectionStart;render();const n=$('fq');n.focus();n.setSelectionRange(p,p)}});
+$('main').addEventListener('submit',async e=>{if(e.target.id==='addx'){e.preventDefault();const v=$('xt').value.trim();if(!v)return;const ex=[...((CHK[today()]||{}).extras||[]),v];await saveChk({extras:ex})}});
+$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-new],[data-fc],[data-sec],[data-m],[data-rd]');if(!b)return;
+ if(b.dataset.open){openContact(b.dataset.open);return}
+ if(b.dataset.new){openContact(null);return}
+ if(b.dataset.fc!==undefined){filt.cat=b.dataset.fc;render();return}
+ if(b.dataset.sec){TPL.sec=b.dataset.sec;editing=null;render();return}
+ if(b.dataset.rd){repDays=+b.dataset.rd;render();return}
+ const act=b.dataset.m;const s=S.find(x=>x.id===TPL.sec)||S.find(x=>x.m);
+ if(act==='new'){const k=s.id+'-n'+Date.now();try{await setDoc(doc(fs,'adm_modelos',k),{sec:s.id,novo:true,h:'Nova mensagem',w:'',x:'Oi, {nome}! ',ts:Date.now(),por:ME});editing=k}catch(err){toast('Não criou')}return}
+ const card=b.closest('[data-k]');const k=b.dataset.k||card?.dataset.k;const m=msgs(s).find(x=>x.k===k);
+ if(act==='edit'){editing=k;render();return}
+ if(act==='cancel'){editing=null;render();return}
+ if(act==='save'){const d={h:$('eh').value.trim(),w:$('ew').value.trim(),x:$('ex').value,ts:Date.now(),por:ME};if(m?.novo){d.sec=s.id;d.novo=true}try{await setDoc(doc(fs,'adm_modelos',k),d);editing=null;toast('Salvo');render()}catch(err){toast('Não salvou')}return}
+ if(act==='reset'||act==='del'){try{await deleteDoc(doc(fs,'adm_modelos',k));editing=null;render()}catch(err){toast('Não removeu')}return}
+ if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};const txt=fill(m.x+(m.copy?'':SIG),v,false);
+ if(act==='copy'){try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(err){toast('Selecione o texto para copiar')}}
+ if(act==='wa'){await logAct('mensagem','Mensagem: '+m.h,c||{nome:'(contato escolhido no WhatsApp)'});if(c&&c.st==='Novo')updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}
+});
+</script>
+</body>
+</html>
