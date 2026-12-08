@@ -104,7 +104,8 @@ import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, on
 const app=initializeApp({apiKey:"AIzaSyAIGjRV322Y9wet7BnoefKcosGycWIfBZ0",authDomain:"avaliacao-fisica-9585b.firebaseapp.com",projectId:"avaliacao-fisica-9585b",storageBucket:"avaliacao-fisica-9585b.firebasestorage.app",messagingSenderId:"489452702873",appId:"1:489452702873:web:9e4882f24a619bd082fc08"},'adm');
 const auth=getAuth(app),fs=getFirestore(app);
 const DOM='@adm.ajrperformance.com.br';
-const ADMIN='aldemir'+DOM;
+const ADMIN='aldemir@ajrperformance.com.br';
+const USERS={aldemir:ADMIN};
 const REVIEW='https://g.page/r/CRlJqGtGVVMVEAE/review';
 const SIG='\n\nDani | AJR Performance';
 const S=[
@@ -173,7 +174,7 @@ let filt={cat:'',st:'',q:''};let repDays=7;
 
 /* ---------- login ---------- */
 $('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';
- const u=$('lu').value.trim().toLowerCase();const email=u.includes('@')?u:u+DOM;
+ const u=$('lu').value.trim().toLowerCase();const email=u.includes('@')?u:(USERS[u]||u+DOM);
  try{await signInWithEmailAndPassword(auth,email,$('lp').value)}catch(err){$('lerr').textContent='Usuário ou senha incorretos.'}});
 $('out').addEventListener('click',()=>signOut(auth));
 onAuthStateChanged(auth,u=>{
