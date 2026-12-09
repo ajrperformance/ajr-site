@@ -269,7 +269,7 @@ function openContact(id){
  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Histórico</h3>${hist.length?hist.map(a=>`<div class="act"><time>${br(a.data)} ${esc(a.hora)}</time>${esc(a.por)}: ${esc(a.desc)}</div>`).join(''):'<p class="empty">Sem registros ainda.</p>'}`:''}`;
  $('dlg').dataset.id=id||'';$('dlg').showModal();
  if(id){const fillM=()=>{const s=S.find(x=>x.id===$('ms').value);const L=msgs(s);$('mm').innerHTML=L.map((m,i)=>`<option value="${i}">${esc(m.h)}</option>`).join('');prev()};
-  const prev=()=>{const s=S.find(x=>x.id===$('ms').value);const m=msgs(s)[+$('mm').value||0];if(!m)return;const v={nome:(c.nome||'').split(' ')[0],plano:'',data:'',link:s.id==='acomp'?ckLink(c):'',assunto:''};$('mprev').innerHTML=fill(m.x+(m.copy?'':SIG),v,true);$('msend').href=waUrl(fill(m.x+(m.copy?'':SIG),v,false),c.tel);$('msend').dataset.h=m.h};
+  const prev=()=>{const s=S.find(x=>x.id===$('ms').value);const m=msgs(s)[+$('mm').value||0];if(!m)return;const v={nome:(c.nome||'').split(' ')[0],plano:'',data:'',link:s.id==='acomp'?SITE:'',assunto:''};$('mprev').innerHTML=fill(m.x+(m.copy?'':SIG),v,true);$('msend').href=waUrl(fill(m.x+(m.copy?'':SIG),v,false),c.tel);$('msend').dataset.h=m.h};
   $('ms').onchange=fillM;$('mm').onchange=prev;fillM();
   $('msend').onclick=async()=>{await logAct('mensagem','Mensagem: '+$('msend').dataset.h,c);if(c.st==='Novo')await updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}}
 }
@@ -297,7 +297,7 @@ function waUrl(text,t){return'https://wa.me/'+phone(t)+'?text='+encodeURICompone
 const FV={plano:'AJR Online',data:'',link:'',assunto:''};
 function vMensagens(){
  const secs=S.filter(s=>s.m);const s=secs.find(x=>x.id===TPL.sec)||secs[0];const c=CONT.find(x=>x.id===TPL.cid);
- const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=c?ckLink(c):SITE;
+ const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=SITE;
  const card=m=>{if(editing===m.k)return `<article class="card" data-k="${esc(m.k)}"><h3>Editando</h3><label for="eh">Título</label><input id="eh" value="${esc(m.h)}"><label for="ew">Quando usar</label><input id="ew" value="${esc(m.w)}"><label for="ex">Mensagem</label><textarea id="ex" style="min-height:220px">${esc(m.x)}</textarea><p class="lead" style="font-size:13px;margin-top:6px">Use {nome}, {plano}, {data}, {link} e {assunto}.</p><div class="row"><button class="btn pri" data-m="save">Salvar</button><button class="btn" data-m="cancel">Cancelar</button>${m.edited?'<button class="btn" data-m="reset">Voltar ao original</button>':''}${m.novo?'<button class="btn del" data-m="del">Apagar</button>':''}</div></article>`;
   const sig=m.copy?'':SIG;return `<article class="card"><h3>${esc(m.h)}${m.edited?' <span class="pill">editada</span>':''}${m.novo?' <span class="pill">nova</span>':''}</h3><div class="when">${esc(m.w)}</div><div class="msg">${fill(m.x+sig,v,true)}</div>
   <div class="row" style="margin-top:10px">${m.copy?'':`<a class="btn wa" data-k="${esc(m.k)}" data-m="wa" href="${esc(waUrl(fill(m.x+sig,v,false),c?.tel))}" target="_blank" rel="noopener">Abrir no WhatsApp</a>`}<button class="btn" data-k="${esc(m.k)}" data-m="copy">Copiar</button><button class="btn" data-k="${esc(m.k)}" data-m="edit">Editar</button></div></article>`};
@@ -317,7 +317,10 @@ const ckLink=c=>`${SITE}?c=${encodeURIComponent(c.id)}&n=${encodeURIComponent(c.
 const LVC=['#1f8f4e','#d99a1e','#b42318'],LVT=['Tudo certo','Atenção','Alerta'];
 const dd=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
 const lastSend=cid=>ACTS.find(a=>a.contatoId===cid&&a.tipo==='mensagem'&&/check-in/i.test(a.desc||''));
-const lastCk=cid=>CKS.find(k=>k.cid===cid);
+const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const sameName=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return false;if(a===b)return true;const A=a.split(' '),B=b.split(' ');return A[0]===B[0]&&(A.length===1||B.length===1||A[A.length-1]===B[B.length-1]||a.includes(b)||b.includes(a))};
+const ckContact=k=>k.cid?CONT.find(x=>x.id===k.cid):CONT.find(x=>sameName(x.nome,k.nome));
+const lastCk=cid=>CKS.find(k=>ckContact(k)?.id===cid);
 function ckPend(){const t=today();return CONT.filter(c=>!['Sem interesse'].includes(c.st)).map(c=>{const s=lastSend(c.id),k=lastCk(c.id);
  if(s&&(!k||k.data<s.data)){const d=dd(s.data,t);return{c,tipo:'sem',d,txt:d?`Link enviado há ${d} dia${d===1?'':'s'}, sem resposta`:'Link enviado hoje'}}
  const ref=k?k.data:null;if(ref&&dd(ref,t)>=15)return{c,tipo:'novo',d:dd(ref,t),txt:`Último check-in há ${dd(ref,t)} dias: mandar o próximo`};
@@ -334,8 +337,8 @@ function ckEval(k,p){const r=[];let lv=0;const up=(n,t)=>{lv=Math.max(lv,n);r.pu
  if((k.flags||[]).includes('aldemir'))up(1,'Quer falar com você');
  if(k.nota!=null&&k.nota<=6)up(1,`Nota ${k.nota} para o acompanhamento`);
  return{lv,r:r.sort((a,b)=>b[0]-a[0])}}
-function ckGroups(){const g={};CKS.forEach(k=>{const key=k.cid||('n:'+(k.nome||'?').toLowerCase().trim());(g[key]=g[key]||[]).push(k)});
- return Object.entries(g).map(([key,L])=>{const c=L[0].cid?CONT.find(x=>x.id===L[0].cid):null;return{key,L,c,nome:c?.nome||L[0].nome||'(sem nome)',...ckEval(L[0],L[1])}})}
+function ckGroups(){const g={};CKS.forEach(k=>{const c=ckContact(k);const key=c?c.id:('n:'+norm(k.nome||'?'));(g[key]=g[key]||[]).push(k)});
+ return Object.entries(g).map(([key,L])=>{const c=ckContact(L[0]);return{key,L,c,nome:c?.nome||L[0].nome||'(sem nome)',...ckEval(L[0],L[1])}})}
 function spark(L){const A=L.slice(0,6).reverse();const mx=Math.max(1,...A.map(k=>k.carga||0));
  return `<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">${A.map((k,i)=>{const h=Math.max(2,(k.carga||0)/mx*22);return `<rect x="${i*11}" y="${24-h}" width="8" height="${h}" rx="2" fill="${i===A.length-1?'#C9A84C':'#e3d7b4'}"/>`}).join('')}</svg>`}
 function vCheckins(){const t=today();const G=ckGroups();const P=ckPend();const rec=CKS.filter(k=>dd(k.data,t)<=15);
@@ -410,7 +413,7 @@ $('main').addEventListener('click',async e=>{const b=e.target.closest('[data-ope
  if(act==='cancel'){editing=null;render();return}
  if(act==='save'){const d={h:$('eh').value.trim(),w:$('ew').value.trim(),x:$('ex').value,ts:Date.now(),por:ME};if(m?.novo){d.sec=s.id;d.novo=true}try{await setDoc(doc(fs,'adm_modelos',k),d);editing=null;toast('Salvo');render()}catch(err){toast('Não salvou')}return}
  if(act==='reset'||act==='del'){try{await deleteDoc(doc(fs,'adm_modelos',k));editing=null;render()}catch(err){toast('Não removeu')}return}
- if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=c?ckLink(c):SITE;const txt=fill(m.x+(m.copy?'':SIG),v,false);
+ if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=SITE;const txt=fill(m.x+(m.copy?'':SIG),v,false);
  if(act==='copy'){try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(err){toast('Selecione o texto para copiar')}}
  if(act==='wa'){await logAct('mensagem','Mensagem: '+m.h,c||{nome:'(contato escolhido no WhatsApp)'});if(c&&c.st==='Novo')updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}
 });
