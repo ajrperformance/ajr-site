@@ -297,7 +297,7 @@ function waUrl(text,t){return'https://wa.me/'+phone(t)+'?text='+encodeURICompone
 const FV={plano:'AJR Online',data:'',link:'',assunto:''};
 function vMensagens(){
  const secs=S.filter(s=>s.m);const s=secs.find(x=>x.id===TPL.sec)||secs[0];const c=CONT.find(x=>x.id===TPL.cid);
- const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&c&&!FV.link)v.link=ckLink(c);
+ const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=c?ckLink(c):SITE;
  const card=m=>{if(editing===m.k)return `<article class="card" data-k="${esc(m.k)}"><h3>Editando</h3><label for="eh">Título</label><input id="eh" value="${esc(m.h)}"><label for="ew">Quando usar</label><input id="ew" value="${esc(m.w)}"><label for="ex">Mensagem</label><textarea id="ex" style="min-height:220px">${esc(m.x)}</textarea><p class="lead" style="font-size:13px;margin-top:6px">Use {nome}, {plano}, {data}, {link} e {assunto}.</p><div class="row"><button class="btn pri" data-m="save">Salvar</button><button class="btn" data-m="cancel">Cancelar</button>${m.edited?'<button class="btn" data-m="reset">Voltar ao original</button>':''}${m.novo?'<button class="btn del" data-m="del">Apagar</button>':''}</div></article>`;
   const sig=m.copy?'':SIG;return `<article class="card"><h3>${esc(m.h)}${m.edited?' <span class="pill">editada</span>':''}${m.novo?' <span class="pill">nova</span>':''}</h3><div class="when">${esc(m.w)}</div><div class="msg">${fill(m.x+sig,v,true)}</div>
   <div class="row" style="margin-top:10px">${m.copy?'':`<a class="btn wa" data-k="${esc(m.k)}" data-m="wa" href="${esc(waUrl(fill(m.x+sig,v,false),c?.tel))}" target="_blank" rel="noopener">Abrir no WhatsApp</a>`}<button class="btn" data-k="${esc(m.k)}" data-m="copy">Copiar</button><button class="btn" data-k="${esc(m.k)}" data-m="edit">Editar</button></div></article>`};
@@ -410,7 +410,7 @@ $('main').addEventListener('click',async e=>{const b=e.target.closest('[data-ope
  if(act==='cancel'){editing=null;render();return}
  if(act==='save'){const d={h:$('eh').value.trim(),w:$('ew').value.trim(),x:$('ex').value,ts:Date.now(),por:ME};if(m?.novo){d.sec=s.id;d.novo=true}try{await setDoc(doc(fs,'adm_modelos',k),d);editing=null;toast('Salvo');render()}catch(err){toast('Não salvou')}return}
  if(act==='reset'||act==='del'){try{await deleteDoc(doc(fs,'adm_modelos',k));editing=null;render()}catch(err){toast('Não removeu')}return}
- if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&c&&!FV.link)v.link=ckLink(c);const txt=fill(m.x+(m.copy?'':SIG),v,false);
+ if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&!FV.link)v.link=c?ckLink(c):SITE;const txt=fill(m.x+(m.copy?'':SIG),v,false);
  if(act==='copy'){try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(err){toast('Selecione o texto para copiar')}}
  if(act==='wa'){await logAct('mensagem','Mensagem: '+m.h,c||{nome:'(contato escolhido no WhatsApp)'});if(c&&c.st==='Novo')updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}
 });
