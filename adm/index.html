@@ -340,10 +340,6 @@ function spark(L){const A=L.slice(0,6).reverse();const mx=Math.max(1,...A.map(k=
  return `<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">${A.map((k,i)=>{const h=Math.max(2,(k.carga||0)/mx*22);return `<rect x="${i*11}" y="${24-h}" width="8" height="${h}" rx="2" fill="${i===A.length-1?'#C9A84C':'#e3d7b4'}"/>`}).join('')}</svg>`}
 function vCheckins(){const t=today();const G=ckGroups();const P=ckPend();const rec=CKS.filter(k=>dd(k.data,t)<=15);
  const sem=P.filter(p=>p.tipo==='sem').length;
- if(!isAdmin){return `<h2>Check-ins</h2><p class="lead">Quem respondeu e quem falta. As respostas ficam com o Aldemir.</p>
-  <div class="kpis"><div class="kpi"><b>${rec.length}</b><span>respostas em 15 dias</span></div><div class="kpi"><b>${sem}</b><span>sem resposta</span></div></div>
-  <section class="card"><h3>Para enviar ou cobrar</h3>${P.length?`<div class="list">${P.map(pendItem).join('')}</div>`:'<p class="empty">Ninguém pendente.</p>'}</section>
-  <section class="card"><h3>Responderam</h3>${G.length?`<div class="list">${G.sort((a,b)=>(b.L[0].ts||0)-(a.L[0].ts||0)).map(g=>`<div class="item" ${g.c?`data-open="${esc(g.c.id)}"`:''}><div><div class="nm">${esc(g.nome)}</div><div class="meta"><span>Último check-in em ${br(g.L[0].data)}</span></div></div><div><span class="pill">✓</span></div></div>`).join('')}</div>`:'<p class="empty">Nenhuma resposta ainda.</p>'}</section>`}
  const S2=G.slice().sort((a,b)=>b.lv-a.lv||(b.L[0].ts||0)-(a.L[0].ts||0));
  const ultimos=G.filter(g=>dd(g.L[0].data,t)<=15);
  return `<h2>Check-ins</h2><p class="lead">Último check-in de cada aluno, alertas primeiro. Toque no nome para ver a evolução e o mapa de dor.</p>
