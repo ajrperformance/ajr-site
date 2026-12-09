@@ -69,6 +69,11 @@ dialog{border:0;border-radius:12px;padding:0;width:min(640px,96vw);max-height:92
 dialog::backdrop{background:rgba(0,0,0,.4)}
 .dlg{padding:18px;overflow:auto;max-height:92vh}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0}
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:10px 0}
+.ckgrid div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.ckgrid b{display:block;font:700 22px "Chakra Petch"}.ckgrid span{font-size:12px;color:var(--mute)}
+.bodies{display:flex;gap:6px;justify-content:center;background:#08090b;border-radius:10px;padding:10px}.bodies svg{height:230px;width:auto}
+.why{font-size:14px;padding:3px 0}.hb{display:grid;grid-template-columns:120px 1fr 34px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
 @media(max-width:600px){.top small{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -100,6 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { svgCorpo, REG, NIVEL, FLAGS, bemEstar } from '../checkin-ajr.js';
 
 const app=initializeApp({apiKey:"AIzaSyAIGjRV322Y9wet7BnoefKcosGycWIfBZ0",authDomain:"avaliacao-fisica-9585b.firebaseapp.com",projectId:"avaliacao-fisica-9585b",storageBucket:"avaliacao-fisica-9585b.firebasestorage.app",messagingSenderId:"489452702873",appId:"1:489452702873:web:9e4882f24a619bd082fc08"},'adm');
 const auth=getAuth(app),fs=getFirestore(app);
@@ -107,7 +113,7 @@ const DOM='@adm.ajrperformance.com.br';
 const ADMIN='aldemir@ajrperformance.com.br';
 const USERS={aldemir:ADMIN};
 const REVIEW='https://g.page/r/CRlJqGtGVVMVEAE/review';
-const SIG='\n\nDani | AJR Performance';
+const SIG='';
 const S=[
 {id:'hoje',t:'Hoje',kind:'rotina'},
 {id:'posvenda',t:'Pós-venda',lead:'No dia seguinte a cada consulta, avaliação ou teste.',m:[
@@ -119,7 +125,7 @@ const S=[
  {h:'2 dias de atraso',w:'D+2',x:`Oi, {nome}! O pagamento do {plano}, que venceu dia {data}, ainda não apareceu aqui. Consegue ver hoje?\n\nLink: {link}\n\nSe já pagou, me manda o comprovante que eu dou baixa.`},
  {h:'5 dias de atraso',w:'D+5 · contato pessoal',x:`Oi, {nome}, tudo bem? O {plano} está em aberto desde {data}. Para o seu treino no app não ficar pausado, preciso regularizar até amanhã.\n\nPrefere que eu mande o link de novo ou paga por Pix?`}]},
 {id:'acomp',t:'Acompanhamento',lead:'A cada 15 dias: alunos dentro dos 90 dias da avaliação e AJR Online.',m:[
- {h:'Check-in da quinzena',w:'A cada 15 dias',x:`Oi, {nome}! Check-in da quinzena: como estão os treinos?\n\nMe conta em 1 minuto: {link}\nSe preferir, responde aqui mesmo: quantas vezes treinou, como se sentiu e se teve alguma dor.\n\nSe tiver dúvida técnica, eu passo para o Aldemir.`},
+ {h:'Check-in da quinzena',w:'A cada 15 dias',x:`Oi, {nome}! Check-in da quinzena: como estão os treinos?\n\nSão 2 minutinhos, quase tudo é tocar e deslizar: {link}\n\nSe tiver dúvida técnica, eu passo para o Aldemir.`},
  {h:'Renovação do Performance',w:'Dia 75 do ciclo de 90 dias',x:`Oi, {nome}! Seu ciclo de 90 dias do AJR Performance termina dia {data}. O Aldemir já está olhando sua evolução para o próximo bloco.\n\nQuer garantir a continuidade? Te passo as opções.`},
  {h:'Lembrete da reavaliação',w:'Perto do dia 45',x:`Oi, {nome}! Está chegando a hora da sua reavaliação, que já está incluída no seu plano. Qual dia fica melhor para você? Tenho horário {data}.`}]},
 {id:'p2027',t:'Projeto 2027',lead:'Reativação de ex-alunos e ex-avaliados. Dezembro é o último mês do AJR Online por R$ 79,90.',m:[
@@ -169,7 +175,7 @@ function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clear
 const userName=e=>(e||'').split('@')[0].replace(/^./,c=>c.toUpperCase());
 
 let ME='',isAdmin=false,view='hoje',subs=[];
-let CONT=[],ACTS=[],MODS={},CHK={},TPL={sec:'posvenda',cid:''};
+let CONT=[],ACTS=[],MODS={},CHK={},CKS=[],TPL={sec:'posvenda',cid:''};
 let filt={cat:'',st:'',q:''};let repDays=7;
 
 /* ---------- login ---------- */
@@ -191,6 +197,7 @@ function start(){
  subs.push(onSnapshot(collection(fs,'adm_modelos'),s=>{MODS={};s.docs.forEach(d=>MODS[d.id]=d.data());if(view==='mensagens'&&!editing)render()},err));
  subs.push(onSnapshot(query(collection(fs,'adm_atividades'),where('data','>=',addDays(today(),-90))),s=>{ACTS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.data+a.hora)<(b.data+b.hora)?1:-1);render()},err));
  subs.push(onSnapshot(collection(fs,'adm_checklist'),s=>{CHK={};s.docs.forEach(d=>CHK[d.id]=d.data());render()},err));
+ subs.push(onSnapshot(collection(fs,'adm_checkins'),s=>{CKS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));render()},e=>console.warn('adm_checkins',e)));
  render();
 }
 async function logAct(tipo,desc,c){
@@ -198,13 +205,13 @@ async function logAct(tipo,desc,c){
 }
 
 /* ---------- navegação ---------- */
-const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['mensagens','Mensagens'],['relatorio','Relatório']];
+const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['mensagens','Mensagens'],['checkins','Check-ins'],['relatorio','Relatório']];
 function renderNav(){$('nav').innerHTML=VIEWS.filter(v=>v[0]!=='relatorio'||isAdmin).map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===view}">${v[1]}</button>`).join('')}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;editing=null;history.replaceState(null,'','#'+view);render();scrollTo(0,0)});
 {const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
 let editing=null;
 function render(){if(!ME)return;renderNav();if(view==='relatorio'&&!isAdmin)view='hoje';
- $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():vRelatorio()}
+ $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():view==='checkins'?vCheckins():vRelatorio()}
 
 /* ---------- HOJE ---------- */
 function vHoje(){
@@ -223,6 +230,7 @@ function vHoje(){
  <form id="addx" class="row" style="margin-top:10px"><input id="xt" placeholder="Outra tarefa de hoje" style="flex:1"><button class="btn sm" type="submit">Adicionar</button></form></section>
  </div>
  <section class="card"><h3>Contatos para hoje</h3>${due.length?`<div class="list">${due.map(itemHTML).join('')}</div>`:'<p class="empty">Nenhum contato agendado para hoje.</p>'}</section>
+ ${ckHojeCard()}
  <section class="card"><h3>Mensal</h3><ul class="check"><li>Dia 1 a 5: fechamento no Clutch com o Aldemir</li><li>Dia 10: G4 e Mori (pagamento + relatório da Tenda) e lançar R$ 230 da Salutem</li></ul></section>`;
 }
 async function saveChk(patch){const t=today();const cur=CHK[t]||{};const data={...cur,...patch,data:t};CHK[t]=data;try{await setDoc(doc(fs,'adm_checklist',t),data)}catch(e){toast('Não salvou o checklist')}}
@@ -261,11 +269,12 @@ function openContact(id){
  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Histórico</h3>${hist.length?hist.map(a=>`<div class="act"><time>${br(a.data)} ${esc(a.hora)}</time>${esc(a.por)}: ${esc(a.desc)}</div>`).join(''):'<p class="empty">Sem registros ainda.</p>'}`:''}`;
  $('dlg').dataset.id=id||'';$('dlg').showModal();
  if(id){const fillM=()=>{const s=S.find(x=>x.id===$('ms').value);const L=msgs(s);$('mm').innerHTML=L.map((m,i)=>`<option value="${i}">${esc(m.h)}</option>`).join('');prev()};
-  const prev=()=>{const s=S.find(x=>x.id===$('ms').value);const m=msgs(s)[+$('mm').value||0];if(!m)return;const v={nome:(c.nome||'').split(' ')[0],plano:'',data:'',link:'',assunto:''};$('mprev').innerHTML=fill(m.x+(m.copy?'':SIG),v,true);$('msend').href=waUrl(fill(m.x+(m.copy?'':SIG),v,false),c.tel);$('msend').dataset.h=m.h};
+  const prev=()=>{const s=S.find(x=>x.id===$('ms').value);const m=msgs(s)[+$('mm').value||0];if(!m)return;const v={nome:(c.nome||'').split(' ')[0],plano:'',data:'',link:s.id==='acomp'?ckLink(c):'',assunto:''};$('mprev').innerHTML=fill(m.x+(m.copy?'':SIG),v,true);$('msend').href=waUrl(fill(m.x+(m.copy?'':SIG),v,false),c.tel);$('msend').dataset.h=m.h};
   $('ms').onchange=fillM;$('mm').onchange=prev;fillM();
   $('msend').onclick=async()=>{await logAct('mensagem','Mensagem: '+$('msend').dataset.h,c);if(c.st==='Novo')await updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}}
 }
 $('dlg').addEventListener('click',async e=>{
+ {const o=e.target.closest('[data-open]');if(o){$('dlg').close();openContact(o.dataset.open);return}}
  if(e.target.dataset.close||e.target===$('dlg'))$('dlg').close();
  if(e.target.dataset.delc){const id=$('dlg').dataset.id;const c=CONT.find(x=>x.id===id);$('dlgc').querySelector('[data-delc]').outerHTML='<span>Excluir mesmo?</span><button class="btn del" type="button" data-delc2="1">Sim, excluir</button>';return}
  if(e.target.dataset.delc2){const id=$('dlg').dataset.id;const c=CONT.find(x=>x.id===id);try{await deleteDoc(doc(fs,'adm_contatos',id));await logAct('contato','Excluiu contato',c);$('dlg').close();toast('Excluído')}catch(err){toast('Não excluiu')}}
@@ -288,8 +297,8 @@ function waUrl(text,t){return'https://wa.me/'+phone(t)+'?text='+encodeURICompone
 const FV={plano:'AJR Online',data:'',link:'',assunto:''};
 function vMensagens(){
  const secs=S.filter(s=>s.m);const s=secs.find(x=>x.id===TPL.sec)||secs[0];const c=CONT.find(x=>x.id===TPL.cid);
- const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};
- const card=m=>{if(editing===m.k)return `<article class="card" data-k="${esc(m.k)}"><h3>Editando</h3><label for="eh">Título</label><input id="eh" value="${esc(m.h)}"><label for="ew">Quando usar</label><input id="ew" value="${esc(m.w)}"><label for="ex">Mensagem</label><textarea id="ex" style="min-height:220px">${esc(m.x)}</textarea><p class="lead" style="font-size:13px;margin-top:6px">Use {nome}, {plano}, {data}, {link} e {assunto}. A assinatura entra sozinha.</p><div class="row"><button class="btn pri" data-m="save">Salvar</button><button class="btn" data-m="cancel">Cancelar</button>${m.edited?'<button class="btn" data-m="reset">Voltar ao original</button>':''}${m.novo?'<button class="btn del" data-m="del">Apagar</button>':''}</div></article>`;
+ const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&c&&!FV.link)v.link=ckLink(c);
+ const card=m=>{if(editing===m.k)return `<article class="card" data-k="${esc(m.k)}"><h3>Editando</h3><label for="eh">Título</label><input id="eh" value="${esc(m.h)}"><label for="ew">Quando usar</label><input id="ew" value="${esc(m.w)}"><label for="ex">Mensagem</label><textarea id="ex" style="min-height:220px">${esc(m.x)}</textarea><p class="lead" style="font-size:13px;margin-top:6px">Use {nome}, {plano}, {data}, {link} e {assunto}.</p><div class="row"><button class="btn pri" data-m="save">Salvar</button><button class="btn" data-m="cancel">Cancelar</button>${m.edited?'<button class="btn" data-m="reset">Voltar ao original</button>':''}${m.novo?'<button class="btn del" data-m="del">Apagar</button>':''}</div></article>`;
   const sig=m.copy?'':SIG;return `<article class="card"><h3>${esc(m.h)}${m.edited?' <span class="pill">editada</span>':''}${m.novo?' <span class="pill">nova</span>':''}</h3><div class="when">${esc(m.w)}</div><div class="msg">${fill(m.x+sig,v,true)}</div>
   <div class="row" style="margin-top:10px">${m.copy?'':`<a class="btn wa" data-k="${esc(m.k)}" data-m="wa" href="${esc(waUrl(fill(m.x+sig,v,false),c?.tel))}" target="_blank" rel="noopener">Abrir no WhatsApp</a>`}<button class="btn" data-k="${esc(m.k)}" data-m="copy">Copiar</button><button class="btn" data-k="${esc(m.k)}" data-m="edit">Editar</button></div></article>`};
  return `<h2>Mensagens</h2><p class="lead">Escolha o contato, o modelo e envie. Cada envio fica registrado no histórico do contato.</p>
@@ -300,6 +309,67 @@ function vMensagens(){
  <p class="lead">${esc(s.lead)}</p>${s.kind==='pontos'?`<section class="card"><h3>Pontuação (últimos 90 dias)</h3><table>${PTS.map(p=>`<tr><td>${esc(p[0])}</td><td class="num">${p[1]}</td></tr>`).join('')}</table></section>`:''}
  ${msgs(s).map(card).join('')}<button class="btn" style="width:100%;border-style:dashed" data-m="new">+ Nova mensagem nesta aba</button>`;
 }
+
+
+/* ---------- CHECK-INS ---------- */
+const SITE='https://ajrperformance.com.br/checkin.html';
+const ckLink=c=>`${SITE}?c=${encodeURIComponent(c.id)}&n=${encodeURIComponent(c.nome||'')}`;
+const LVC=['#1f8f4e','#d99a1e','#b42318'],LVT=['Tudo certo','Atenção','Alerta'];
+const dd=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+const lastSend=cid=>ACTS.find(a=>a.contatoId===cid&&a.tipo==='mensagem'&&/check-in/i.test(a.desc||''));
+const lastCk=cid=>CKS.find(k=>k.cid===cid);
+function ckPend(){const t=today();return CONT.filter(c=>!['Sem interesse'].includes(c.st)).map(c=>{const s=lastSend(c.id),k=lastCk(c.id);
+ if(s&&(!k||k.data<s.data)){const d=dd(s.data,t);return{c,tipo:'sem',d,txt:d?`Link enviado há ${d} dia${d===1?'':'s'}, sem resposta`:'Link enviado hoje'}}
+ const ref=k?k.data:null;if(ref&&dd(ref,t)>=15)return{c,tipo:'novo',d:dd(ref,t),txt:`Último check-in há ${dd(ref,t)} dias: mandar o próximo`};
+ if(!ref&&!s&&c.cat==='Cliente ativo')return{c,tipo:'nunca',d:99,txt:'Ainda não recebeu o check-in'};
+ return null}).filter(Boolean).sort((a,b)=>b.d-a.d)}
+function pendItem(p){return `<div class="item" data-open="${esc(p.c.id)}"><div><div class="nm">${esc(p.c.nome)}</div><div class="meta"><span>${esc(p.txt)}</span></div></div><div><span class="pill ${p.tipo==='sem'&&p.d>=3?'late':''}">${p.tipo==='sem'?'cobrar':p.tipo==='novo'?'enviar':'1º envio'}</span></div></div>`}
+function ckHojeCard(){const L=ckPend().filter(p=>p.tipo!=='sem'||p.d>=2);
+ return `<section class="card"><h3>Check-in quinzenal</h3><p class="lead" style="margin:4px 0 0;font-size:14px">Abra o contato e use Acompanhamento › Check-in da quinzena: o link personalizado já vai na mensagem.</p>${L.length?`<div class="list">${L.map(pendItem).join('')}</div>`:'<p class="empty">Ninguém pendente hoje.</p>'}</section>`}
+function ckEval(k,p){const r=[];let lv=0;const up=(n,t)=>{lv=Math.max(lv,n);r.push([n,t])};
+ Object.entries(k.dores||{}).forEach(([id,v])=>{if(v>=3)up(2,'Dor forte: '+(REG[id]||id));else if(v===2)up(1,'Dor moderada: '+(REG[id]||id))});
+ if(k.hooper>=20)up(2,'Bem-estar muito baixo ('+bemEstar(k.hooper)+'%)');else if(k.hooper>=16)up(1,'Bem-estar baixo ('+bemEstar(k.hooper)+'%)');
+ if(k.sessoes>0){if(k.ader<50)up(2,`Cumpriu ${k.ader}% do plano`);else if(k.ader<75)up(1,`Cumpriu ${k.ader}% do plano`)}else up(1,'Não treinou na quinzena');
+ if(p&&p.carga>0&&k.carga!=null){const q=k.carga/p.carga;if(q>1.5)up(2,`Carga +${Math.round((q-1)*100)}% vs. quinzena anterior`);else if(q>1.3)up(1,`Carga +${Math.round((q-1)*100)}% vs. quinzena anterior`);else if(q<.5&&k.sessoes>0)up(1,`Carga caiu ${Math.round((1-q)*100)}%`)}
+ if((k.flags||[]).includes('aldemir'))up(1,'Quer falar com você');
+ if(k.nota!=null&&k.nota<=6)up(1,`Nota ${k.nota} para o acompanhamento`);
+ return{lv,r:r.sort((a,b)=>b[0]-a[0])}}
+function ckGroups(){const g={};CKS.forEach(k=>{const key=k.cid||('n:'+(k.nome||'?').toLowerCase().trim());(g[key]=g[key]||[]).push(k)});
+ return Object.entries(g).map(([key,L])=>{const c=L[0].cid?CONT.find(x=>x.id===L[0].cid):null;return{key,L,c,nome:c?.nome||L[0].nome||'(sem nome)',...ckEval(L[0],L[1])}})}
+function spark(L){const A=L.slice(0,6).reverse();const mx=Math.max(1,...A.map(k=>k.carga||0));
+ return `<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">${A.map((k,i)=>{const h=Math.max(2,(k.carga||0)/mx*22);return `<rect x="${i*11}" y="${24-h}" width="8" height="${h}" rx="2" fill="${i===A.length-1?'#C9A84C':'#e3d7b4'}"/>`}).join('')}</svg>`}
+function vCheckins(){const t=today();const G=ckGroups();const P=ckPend();const rec=CKS.filter(k=>dd(k.data,t)<=15);
+ const sem=P.filter(p=>p.tipo==='sem').length;
+ if(!isAdmin){return `<h2>Check-ins</h2><p class="lead">Quem respondeu e quem falta. As respostas ficam com o Aldemir.</p>
+  <div class="kpis"><div class="kpi"><b>${rec.length}</b><span>respostas em 15 dias</span></div><div class="kpi"><b>${sem}</b><span>sem resposta</span></div></div>
+  <section class="card"><h3>Para enviar ou cobrar</h3>${P.length?`<div class="list">${P.map(pendItem).join('')}</div>`:'<p class="empty">Ninguém pendente.</p>'}</section>
+  <section class="card"><h3>Responderam</h3>${G.length?`<div class="list">${G.sort((a,b)=>(b.L[0].ts||0)-(a.L[0].ts||0)).map(g=>`<div class="item" ${g.c?`data-open="${esc(g.c.id)}"`:''}><div><div class="nm">${esc(g.nome)}</div><div class="meta"><span>Último check-in em ${br(g.L[0].data)}</span></div></div><div><span class="pill">✓</span></div></div>`).join('')}</div>`:'<p class="empty">Nenhuma resposta ainda.</p>'}</section>`}
+ const S2=G.slice().sort((a,b)=>b.lv-a.lv||(b.L[0].ts||0)-(a.L[0].ts||0));
+ const ultimos=G.filter(g=>dd(g.L[0].data,t)<=15);
+ return `<h2>Check-ins</h2><p class="lead">Último check-in de cada aluno, alertas primeiro. Toque no nome para ver a evolução e o mapa de dor.</p>
+ <div class="kpis"><div class="kpi"><b>${rec.length}</b><span>respostas em 15 dias</span></div><div class="kpi"><b style="color:${LVC[2]}">${ultimos.filter(g=>g.lv===2).length}</b><span>alertas</span></div><div class="kpi"><b style="color:${LVC[1]}">${ultimos.filter(g=>g.lv===1).length}</b><span>atenção</span></div><div class="kpi"><b>${sem}</b><span>sem resposta</span></div></div>
+ <section class="card"><h3>Alunos</h3>${S2.length?`<div class="list">${S2.map(g=>{const k=g.L[0];return `<div class="item" data-ck="${esc(g.key)}"><div><div class="nm"><span class="dot" style="background:${LVC[g.lv]}" title="${LVT[g.lv]}"></span>${esc(g.nome)}</div><div class="meta"><span>${br(k.data)}</span><span>${k.sessoes} treinos</span><span>bem-estar ${bemEstar(k.hooper)}%</span>${g.r.length?`<span style="color:${LVC[g.r[0][0]]}">${esc(g.r.slice(0,2).map(x=>x[1]).join(' · '))}</span>`:'<span>Tudo certo</span>'}</div></div><div title="Carga das últimas quinzenas">${spark(g.L)}</div></div>`}).join('')}</div>`:'<p class="empty">Nenhuma resposta ainda. Quando a Dani mandar o link, as respostas aparecem aqui na hora.</p>'}</section>
+ <section class="card"><h3>Sem resposta ou para enviar</h3>${P.length?`<div class="list">${P.map(pendItem).join('')}</div>`:'<p class="empty">Ninguém pendente.</p>'}</section>`}
+function chartBars(L){const W=300,H=80,n=L.length,mx=Math.max(1,...L.map(k=>k.carga||0)),slot=(W-10)/n,bw=Math.min(34,slot-8);
+ return `<svg viewBox="0 0 ${W} ${H+30}" style="width:100%;height:auto">${L.map((k,i)=>{const v=k.carga||0,h=Math.max(2,v/mx*H),x=5+i*slot+(slot-bw)/2;return `<rect x="${x}" y="${H-h+12}" width="${bw}" height="${h}" rx="3" fill="${i===n-1?'#C9A84C':'#e3d7b4'}"/><text x="${x+bw/2}" y="${H-h+8}" font-size="10" text-anchor="middle" fill="#16161a">${v}</text><text x="${x+bw/2}" y="${H+26}" font-size="10" text-anchor="middle" fill="#6b665c">${br(k.data)}</text>`}).join('')}</svg>`}
+function chartLine(L){const W=300,H=80,n=L.length,X=i=>n===1?W/2:16+i*(W-32)/(n-1),Y=v=>12+H-v/100*H;const pts=L.map((k,i)=>[X(i),Y(bemEstar(k.hooper))]);
+ return `<svg viewBox="0 0 ${W} ${H+30}" style="width:100%;height:auto"><line x1="0" x2="${W}" y1="${Y(50)}" y2="${Y(50)}" stroke="#e6e0d2" stroke-dasharray="3 3"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#C9A84C" stroke-width="2.5"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#C9A84C"/><text x="${p[0]}" y="${p[1]-8}" font-size="10" text-anchor="middle" fill="#16161a">${bemEstar(L[i].hooper)}%</text><text x="${p[0]}" y="${H+26}" font-size="10" text-anchor="middle" fill="#6b665c">${br(L[i].data)}</text>`).join('')}</svg>`}
+function ckDetail(key){const g=ckGroups().find(x=>x.key===key);if(!g)return;const k=g.L[0];const A=g.L.slice(0,8).reverse();
+ const hb=(t,v)=>`<div class="hb"><span>${t}</span><div class="bar"><i style="width:${(v||0)/7*100}%;background:${v<=2?LVC[2]:v<=3?LVC[1]:'var(--gold)'}"></i></div><span class="num">${v}/7</span></div>`;
+ const dores=Object.entries(k.dores||{});
+ $('dlgc').innerHTML=`<div class="dlg-h"><h3><span class="dot" style="background:${LVC[g.lv]}"></span>${esc(g.nome)}</h3><button class="btn sm" data-close="1">Fechar</button></div>
+ <p class="when">Check-in de ${br(k.data)} · ${g.L.length} resposta${g.L.length>1?'s':''} no total</p>
+ ${g.r.length?g.r.map(x=>`<div class="why" style="color:${LVC[x[0]]}">● ${esc(x[1])}</div>`).join(''):`<div class="why" style="color:${LVC[0]}">● Tudo certo nesta quinzena</div>`}
+ <div class="ckgrid"><div><b>${k.sessoes}</b><span>treinos</span></div><div><b>${k.minutos||0}'</b><span>por treino</span></div><div><b>${k.ader}%</b><span>cumpriu</span></div><div><b>${k.pse}</b><span>esforço /10</span></div><div><b>${(k.carga||0).toLocaleString('pt-BR')}</b><span>carga (UA)</span></div><div><b>${bemEstar(k.hooper)}%</b><span>bem-estar</span></div><div><b>${k.nota??'–'}</b><span>nota</span></div></div>
+ ${hb('Sono',k.sono)}${hb('Energia',k.energia)}${hb('Estresse (7 = tranquilo)',k.cabeca)}${hb('Corpo',k.corpo)}
+ ${(k.flags||[]).length?`<div class="row" style="margin:10px 0">${k.flags.map(f=>`<span class="pill cat">${esc(FLAGS[f]||f)}</span>`).join('')}</div>`:''}
+ ${k.obs?`<div class="msg" style="margin:10px 0">${esc(k.obs)}</div>`:''}
+ <h3 style="margin-top:14px">Dor</h3>${dores.length?`<div class="bodies">${svgCorpo('f',k.dores,{interactive:false})}${svgCorpo('c',k.dores,{interactive:false})}</div><p style="font-size:14px;margin:6px 0">${dores.map(([id,v])=>`${esc(REG[id]||id)} (${NIVEL[v].toLowerCase()})`).join(' · ')}</p>`:'<p class="empty" style="padding:4px 0">Sem dor.</p>'}
+ <div class="grid2" style="margin-top:8px"><div><h3>Carga por quinzena</h3><p class="lead" style="font-size:13px;margin:0">treinos × minutos × esforço</p>${chartBars(A)}</div><div><h3>Bem-estar</h3><p class="lead" style="font-size:13px;margin:0">sono, energia, estresse e corpo</p>${chartLine(A)}</div></div>
+ <h3 style="margin-top:10px">Histórico</h3><table><tr><th>Data</th><th class="num">Treinos</th><th class="num">Cumpriu</th><th class="num">PSE</th><th class="num">Carga</th><th class="num">Bem-estar</th><th class="num">Dores</th></tr>
+ ${g.L.map(x=>`<tr><td>${br(x.data)}</td><td class="num">${x.sessoes}</td><td class="num">${x.ader}%</td><td class="num">${x.pse}</td><td class="num">${x.carga}</td><td class="num">${bemEstar(x.hooper)}%</td><td class="num">${Object.keys(x.dores||{}).length}</td></tr>`).join('')}</table>
+ ${g.c?`<div class="row" style="margin-top:14px"><button class="btn" data-open="${esc(g.c.id)}">Abrir contato</button></div>`:''}`;
+ $('dlg').dataset.id='';$('dlg').showModal()}
 
 /* ---------- RELATÓRIO ---------- */
 function vRelatorio(){
@@ -330,7 +400,8 @@ $('main').addEventListener('change',async e=>{const t=e.target;
 });
 $('main').addEventListener('input',e=>{if(e.target.id==='fq'){filt.q=e.target.value;const p=e.target.selectionStart;render();const n=$('fq');n.focus();n.setSelectionRange(p,p)}});
 $('main').addEventListener('submit',async e=>{if(e.target.id==='addx'){e.preventDefault();const v=$('xt').value.trim();if(!v)return;const ex=[...((CHK[today()]||{}).extras||[]),v];await saveChk({extras:ex})}});
-$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-new],[data-fc],[data-sec],[data-m],[data-rd]');if(!b)return;
+$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-new],[data-fc],[data-sec],[data-m],[data-rd],[data-ck]');if(!b)return;
+ if(b.dataset.ck){ckDetail(b.dataset.ck);return}
  if(b.dataset.open){openContact(b.dataset.open);return}
  if(b.dataset.new){openContact(null);return}
  if(b.dataset.fc!==undefined){filt.cat=b.dataset.fc;render();return}
@@ -343,7 +414,7 @@ $('main').addEventListener('click',async e=>{const b=e.target.closest('[data-ope
  if(act==='cancel'){editing=null;render();return}
  if(act==='save'){const d={h:$('eh').value.trim(),w:$('ew').value.trim(),x:$('ex').value,ts:Date.now(),por:ME};if(m?.novo){d.sec=s.id;d.novo=true}try{await setDoc(doc(fs,'adm_modelos',k),d);editing=null;toast('Salvo');render()}catch(err){toast('Não salvou')}return}
  if(act==='reset'||act==='del'){try{await deleteDoc(doc(fs,'adm_modelos',k));editing=null;render()}catch(err){toast('Não removeu')}return}
- if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};const txt=fill(m.x+(m.copy?'':SIG),v,false);
+ if(!m)return;const c=CONT.find(x=>x.id===TPL.cid);const v={nome:c?(c.nome||'').split(' ')[0]:'',...FV};if(s.id==='acomp'&&c&&!FV.link)v.link=ckLink(c);const txt=fill(m.x+(m.copy?'':SIG),v,false);
  if(act==='copy'){try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(err){toast('Selecione o texto para copiar')}}
  if(act==='wa'){await logAct('mensagem','Mensagem: '+m.h,c||{nome:'(contato escolhido no WhatsApp)'});if(c&&c.st==='Novo')updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',atual:today()})}
 });
