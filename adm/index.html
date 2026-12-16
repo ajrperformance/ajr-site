@@ -143,9 +143,13 @@ const S=[
  {h:'Passar para o Aldemir',w:'Dúvida técnica · colocar etiqueta Técnico – Aldemir',x:`Boa pergunta! Vou passar para o Aldemir, ele te responde {data}.`},
  {h:'Confirmação de véspera',w:'Dia anterior ao atendimento',x:`Oi, {nome}! Confirmando seu horário {data} na Clínica Vitallitè. Posso confirmar?`}]},
 {id:'parc',t:'Parcerias',lead:'Patrocínio da Tenda e fisioterapeuta para dividir a sala.',m:[
- {h:'Patrocínio da Tenda AJR',w:'Empresas de Bauru e região',x:`Oi, {nome}! Sou a Danielle, da AJR Performance.\n\nLevamos a Tenda AJR às provas de corrida de Bauru e região, com avaliação e testes no local. Temos cotas de patrocínio a partir de R$ 220/mês, com a marca na tenda, nas redes e no material dos eventos.\n\nPosso te mandar a apresentação?`},
+ {h:'Patrocínio da Tenda AJR (base)',w:'Primeira mensagem para empresas · anexar o PDF das cotas depois',x:`Oi! Sou a Danielle, da AJR Performance. A gente leva a Tenda AJR às provas de corrida de Bauru e região, com avaliação física e teste no local. Estivemos no Track&Field Bauru Shopping e na Meia de Bauru.\n\nPara 2027, estamos abrindo cotas de patrocínio a partir de R$ 220 por mês: a marca de vocês na tenda, nas nossas redes e no material dos eventos, com espaço para ativação no dia da prova.\n\nCom quem eu falo sobre parcerias de marketing aí? Posso mandar a apresentação de 1 página.`},
  {h:'Resposta a fisioterapeuta interessado',w:'Quem chamar pelo anúncio do Marketplace',x:`Oi, {nome}! Obrigada pelo interesse na sala. Ela fica dentro da Clínica Vitallitè, no Jd. Estoril, e é usada por período (manhã ou tarde), nos dias que você escolher, a partir de R$ 300/mês por um período semanal.\n\nVocê tem CREFITO ativo? Se quiser, marcamos uma visita {data}.`},
- {h:'Texto do anúncio no Marketplace',w:'Copiar e colar no Facebook · Imóveis para alugar',copy:true,x:`Sala para fisioterapeuta – meio período – Jd. Estoril, Bauru\n\nSala montada para atendimento dentro da Clínica Vitallitè (Rua Gérson França, Jd. Estoril), dividida com a AJR Performance (avaliação física e teste de VO₂ máx).\n\n• Uso por período (manhã ou tarde), nos dias da semana que você escolher\n• Clínica com recepção e estrutura de saúde\n• Público ativo: corredores, atletas e alunos de treino, com possibilidade de encaminhamento entre os profissionais\n\nRequisito: fisioterapeuta com CREFITO ativo.\nA partir de R$ 300/mês (1 período por semana).\nInteressados, chamem no WhatsApp (14) 99743-2182.`}]}
+ {h:'Texto do anúncio no Marketplace',w:'Copiar e colar no Facebook · Imóveis para alugar',copy:true,x:`Sala para fisioterapeuta – meio período – Jd. Estoril, Bauru\n\nSala montada para atendimento dentro da Clínica Vitallitè (Rua Gérson França, Jd. Estoril), dividida com a AJR Performance (avaliação física e teste de VO₂ máx).\n\n• Uso por período (manhã ou tarde), nos dias da semana que você escolher\n• Clínica com recepção e estrutura de saúde\n• Público ativo: corredores, atletas e alunos de treino, com possibilidade de encaminhamento entre os profissionais\n\nRequisito: fisioterapeuta com CREFITO ativo.\nA partir de R$ 300/mês (1 período por semana).\nInteressados, chamem no WhatsApp (14) 99743-2182.`},
+ {h:'Patrocínio · loja de roupa ou tênis',w:'Primeira mensagem',x:`Oi! Sou a Danielle, da AJR Performance. A gente leva a Tenda AJR às provas de corrida de Bauru e região, com avaliação física e teste no local. Estivemos no Track&Field Bauru Shopping e na Meia de Bauru.\n\nPara 2027, estamos abrindo cotas de patrocínio a partir de R$ 220 por mês: a marca de vocês na tenda, nas nossas redes e no material dos eventos, e espaço no dia da prova para expor peças ou oferecer cupom para os corredores.\n\nCom quem eu falo sobre parcerias de marketing aí? Posso mandar a apresentação de 1 página.`},
+ {h:'Patrocínio · saúde (fisio, podologia, palmilha, laboratório)',w:'Primeira mensagem',x:`Oi! Sou a Danielle, da AJR Performance. A gente leva a Tenda AJR às provas de corrida de Bauru e região, com avaliação física e teste no local. Estivemos no Track&Field Bauru Shopping e na Meia de Bauru.\n\nPara 2027, estamos abrindo cotas de patrocínio a partir de R$ 220 por mês: a marca de vocês na tenda, nas nossas redes e no material dos eventos, e espaço no dia da prova para orientar os corredores e oferecer uma condição especial para quem passar na tenda.\n\nCom quem eu falo sobre parcerias de marketing aí? Posso mandar a apresentação de 1 página.`},
+ {h:'Patrocínio · seguros ou imobiliária',w:'Primeira mensagem',x:`Oi! Sou a Danielle, da AJR Performance. A gente leva a Tenda AJR às provas de corrida de Bauru e região, com avaliação física e teste no local. Estivemos no Track&Field Bauru Shopping e na Meia de Bauru.\n\nPara 2027, estamos abrindo cotas de patrocínio a partir de R$ 220 por mês: a marca de vocês na tenda, nas nossas redes e no material dos eventos, uma forma de estar presente no esporte da cidade, junto do público de 25 a 55 anos que corre e treina.\n\nCom quem eu falo sobre parcerias de marketing aí? Posso mandar a apresentação de 1 página.`},
+ {h:'Patrocínio · follow-up',w:'3 dias sem resposta · anexar o PDF das cotas',x:`Oi, conseguiu ver? Te mando a apresentação por aqui mesmo?`}]}
 ];
 const ROT={dia:[
  ['WhatsApp na abertura','Responder tudo, etiquetar, passar técnico ao Aldemir'],
@@ -205,13 +209,13 @@ async function logAct(tipo,desc,c){
 }
 
 /* ---------- navegação ---------- */
-const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['mensagens','Mensagens'],['checkins','Check-ins'],['relatorio','Relatório']];
+const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['patrocinio','Patrocínio'],['mensagens','Mensagens'],['checkins','Check-ins'],['relatorio','Relatório']];
 function renderNav(){$('nav').innerHTML=VIEWS.filter(v=>v[0]!=='relatorio'||isAdmin).map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===view}">${v[1]}</button>`).join('')}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;editing=null;history.replaceState(null,'','#'+view);render();scrollTo(0,0)});
 {const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
 let editing=null;
 function render(){if(!ME)return;renderNav();if(view==='relatorio'&&!isAdmin)view='hoje';
- $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():view==='checkins'?vCheckins():vRelatorio()}
+ $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():view==='checkins'?vCheckins():view==='patrocinio'?vPatro():vRelatorio()}
 
 /* ---------- HOJE ---------- */
 function vHoje(){
@@ -370,6 +374,43 @@ function ckDetail(key){const g=ckGroups().find(x=>x.key===key);if(!g)return;cons
  ${g.c?`<div class="row" style="margin-top:14px"><button class="btn" data-open="${esc(g.c.id)}">Abrir contato</button></div>`:''}`;
  $('dlg').dataset.id='';$('dlg').showModal()}
 
+/* ---------- PATROCÍNIO ---------- */
+const PATRO=[
+ {n:'Track&Field Bauru',r:'Roupa de corrida',o:'Bauru Shopping',t:'1432453880',v:3},
+ {n:'World Tennis Classic',r:'Tênis de corrida',o:'Bauru Shopping',t:'1432236211',v:3},
+ {n:'By Bella Fitness',r:'Moda fitness',o:'Av. Getúlio Vargas, 9-20',t:'1432262281',v:3},
+ {n:'HeyMonstra',r:'Moda fitness',o:'Vila Mariana',t:'14991024788',v:3},
+ {n:'Jota Suplementos',r:'Suplementos',o:'Av. N. Sra. de Fátima, 18-30',t:'14991248782',v:0},
+ {n:'CERO Reabilitação Ortopédica',r:'Fisioterapia esportiva',o:'R. Júlio Maringoni, 14-40',t:'14996849500',v:4},
+ {n:'Palmilhas Posture',r:'Palmilha e pisada',o:'R. Júlio Maringoni, 12-25',t:'14997601508',v:4},
+ {n:'Matheus Pantaroto Podólogo',r:'Podologia',o:'Vila Universitária',t:'14997378709',v:4},
+ {n:'Santiago Saúde e Laboratório',r:'Laboratório / check-up',o:'R. Rio Branco, 21-10',t:'1432011881',v:4},
+ {n:'Bauruseg Corretora de Seguros',r:'Seguros',o:'Av. Getúlio Vargas',t:'14981751022',v:5},
+ {n:'Lima Imóveis',r:'Imobiliária',o:'Av. Getúlio Vargas, 4050',t:'1431048000',v:5},
+ {n:'Chiclé Moda Fitness',r:'Moda fitness',o:'Estoril IV',t:'',v:3,ja:1},
+ {n:'Ótika Prime',r:'Ótica',o:'R. Rio Branco, 26-15',t:'',v:0,ja:1},
+ {n:'3D Suplementos',r:'Suplementos',o:'Vila Aeroporto',t:'',v:0,ja:1},
+ {n:'Globo Sports',r:'Artigos esportivos',o:'R. Azarias Leite, 8-15',t:'',v:3,ja:1},
+ {n:'FitVision',r:'Parceiro',o:'',t:'',v:0,ja:1}];
+const findC=n=>CONT.find(c=>(c.nome||'').trim().toLowerCase()===n.toLowerCase());
+async function ensureC(p,st){let c=findC(p.n);
+ if(!c){const data={nome:p.n,tel:p.t,cat:'Patrocinador',st,org:'Outro',pts:'',prox:addDays(today(),3),obs:p.r+(p.o?' · '+p.o:''),atual:today(),por:ME,criado:today()};const r=await addDoc(collection(fs,'adm_contatos'),data);c={id:r.id,...data};await logAct('contato','Cadastrou contato (Patrocinador)',c)}
+ return c}
+function vPatro(){
+ const parc=S.find(x=>x.id==='parc');const L=msgs(parc);
+ const row=p=>{const c=findC(p.n);const m=L[p.v]||L[0];const st=c?c.st:(p.ja?'Enviado (não cadastrada)':'Não cadastrada');
+  return `<tr><td><b>${esc(p.n)}</b><div style="font-size:13px;color:var(--mute)">${esc(p.r)}${p.o?' · '+esc(p.o):''}</div></td><td class="num">${esc(p.t?('('+p.t.slice(0,2)+') '+p.t.slice(2,-4)+'-'+p.t.slice(-4)):'')}</td><td><span class="pill">${esc(st)}</span></td>
+  <td class="num">${c?`<button class="btn sm" data-open="${esc(c.id)}">Abrir</button> `:''}${p.t?`<a class="btn sm wa" data-psend="${esc(p.n)}" href="${esc(waUrl(fill(m.x,{},false),p.t))}" target="_blank" rel="noopener">Enviar</a>`:''}</td></tr>`};
+ const novos=PATRO.filter(p=>!p.ja),ja=PATRO.filter(p=>p.ja);
+ const feitos=novos.filter(p=>{const c=findC(p.n);return c&&c.st!=='Novo'}).length;
+ return `<h2>Patrocínio da Tenda</h2><p class="lead">Empresas para contatar na semana. "Enviar" abre o WhatsApp com a mensagem certa para o ramo, cadastra a empresa em Contatos como Patrocinador e marca como Contatado.</p>
+ <div class="kpis"><div class="kpi"><b>${feitos}/${novos.length}</b><span>enviados desta semana</span></div><div class="kpi"><b>${CONT.filter(c=>c.cat==='Patrocinador'&&['Respondeu','Interessado','Agendado'].includes(c.st)).length}</b><span>em conversa</span></div><div class="kpi"><b>${CONT.filter(c=>c.cat==='Patrocinador'&&c.st==='Fechado').length}</b><span>fechados</span></div></div>
+ <div class="row" style="margin-bottom:12px"><a class="btn gold" href="Tenda_AJR_Cotas_2027.pdf" target="_blank" rel="noopener">Baixar PDF das cotas</a><button class="btn" data-pimp="1">Cadastrar todas em Contatos</button><button class="btn" data-pmsg="1">Ver mensagens de patrocínio</button></div>
+ <section class="card"><h3>Para enviar esta semana</h3><div style="overflow-x:auto"><table>${novos.map(row).join('')}</table></div></section>
+ <section class="card"><h3>Já enviados</h3><div style="overflow-x:auto"><table>${ja.map(row).join('')}</table></div><p class="lead" style="font-size:13px;margin-top:8px">Quem não respondeu em 3 dias: abra o contato e mande o follow-up da aba Mensagens → Parcerias, com o PDF.</p></section>
+ <section class="card"><h3>Regras</h3><ul><li>Não prometer número de clientes ou leads: a cota é de exposição de marca.</li><li>Não abordar bike, açaí, sorvete, gel ou doce gelado (concorre com o Carbogelo), farmácia (Salutem), automação (G4) nem consultoria (Mori).</li><li>Cotas: Teto R$ 250, Laterais R$ 230, Coluna R$ 230, Cortina do fundo R$ 220 por mês. Contrato de 6 meses, uma marca por ramo.</li></ul></section>`;
+}
+
 /* ---------- RELATÓRIO ---------- */
 function vRelatorio(){
  const t=today();const days=[...Array(repDays)].map((_,i)=>addDays(t,-i));const from=days[days.length-1];
@@ -399,7 +440,10 @@ $('main').addEventListener('change',async e=>{const t=e.target;
 });
 $('main').addEventListener('input',e=>{if(e.target.id==='fq'){filt.q=e.target.value;const p=e.target.selectionStart;render();const n=$('fq');n.focus();n.setSelectionRange(p,p)}});
 $('main').addEventListener('submit',async e=>{if(e.target.id==='addx'){e.preventDefault();const v=$('xt').value.trim();if(!v)return;const ex=[...((CHK[today()]||{}).extras||[]),v];await saveChk({extras:ex})}});
-$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-new],[data-fc],[data-sec],[data-m],[data-rd],[data-ck]');if(!b)return;
+$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-open],[data-new],[data-fc],[data-sec],[data-m],[data-rd],[data-ck],[data-psend],[data-pimp],[data-pmsg]');if(!b)return;
+ if(b.dataset.psend){const p=PATRO.find(x=>x.n===b.dataset.psend);try{const c=await ensureC(p,'Contatado');if(c.st==='Novo')await updateDoc(doc(fs,'adm_contatos',c.id),{st:'Contatado',prox:addDays(today(),3),atual:today()});await logAct('mensagem','Patrocínio: primeira mensagem',c)}catch(err){toast('Não registrou o envio')}return}
+ if(b.dataset.pimp){try{let n=0;for(const p of PATRO){if(!findC(p.n)){await ensureC(p,p.ja?'Contatado':'Novo');n++}}toast(n?n+' empresas cadastradas':'Todas já estavam cadastradas')}catch(err){toast('Não cadastrou: confira a conexão')}return}
+ if(b.dataset.pmsg){TPL.sec='parc';view='mensagens';history.replaceState(null,'','#mensagens');render();scrollTo(0,0);return}
  if(b.dataset.ck){ckDetail(b.dataset.ck);return}
  if(b.dataset.open){openContact(b.dataset.open);return}
  if(b.dataset.new){openContact(null);return}
