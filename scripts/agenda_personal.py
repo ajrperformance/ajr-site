@@ -190,6 +190,10 @@ def processar_aluno(aluno, eventos, agora):
     limite = vence or "9999-12-31"
     remarc = sorted((r for r in remarcadas.values() if r["data"] <= limite), key=lambda r: r["data"])
 
+    if aluno.get("sexo") == "m":
+        for r in remarc:
+            r["motivo"] = r["motivo"].replace("pela aluna", "pelo aluno")
+
     return {
         "nome": aluno["nome"],
         "local": aluno.get("local", ""),

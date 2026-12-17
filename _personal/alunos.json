@@ -21,6 +21,60 @@
         "aulas": [],
         "remarcadas": []
       }
+    },
+    {
+      "nome": "Gerson",
+      "slug": "gerson-pfmiwlrb",
+      "filtro": "Gerson",
+      "sexo": "m",
+      "local": "Clínica Vitallitè",
+      "horarios": "Segundas e quartas 6h00",
+      "dias_fixos": [
+        "seg",
+        "qua"
+      ],
+      "pacote_inicio": "2026-11-16",
+      "total": 6,
+      "historico": {
+        "conferido_ate": "2026-12-16",
+        "aulas": [
+          {
+            "data": "2026-11-16",
+            "hora": "06:15"
+          },
+          {
+            "data": "2026-11-25",
+            "hora": "06:15"
+          },
+          {
+            "data": "2026-11-27",
+            "hora": "06:15",
+            "obs": "reposição"
+          },
+          {
+            "data": "2026-11-30",
+            "hora": "06:15"
+          },
+          {
+            "data": "2026-12-02",
+            "hora": "06:15"
+          },
+          {
+            "data": "2026-12-09",
+            "hora": "06:15"
+          }
+        ],
+        "remarcadas": [
+          {
+            "data": "2026-11-18",
+            "motivo": "desmarcada pelo aluno"
+          },
+          {
+            "data": "2026-12-07",
+            "motivo": "desmarcada pelo aluno"
+          }
+        ]
+      }
     }
   ]
 }

@@ -35,6 +35,7 @@ O GitHub pausa workflows agendados de repositórios sem nenhuma atividade por 60
      "nome": "João Pedro",
      "slug": "joao-pedro-3fq8z1mk",
      "filtro": "João Pedro",
+     "sexo": "m",
      "local": "Clínica Vitallitè",
      "horarios": "Terças e quintas 18h",
      "dias_fixos": ["ter", "qui"],
@@ -44,6 +45,7 @@ O GitHub pausa workflows agendados de repositórios sem nenhuma atividade por 60
    }
    ```
    - O `filtro` é o texto que aparece no título do evento na agenda, sem diferença entre maiúsculas e acentos. Use um nome que não pegue outro aluno (ex.: "Ana Claudia" não pega "Ana Laura").
+   - `sexo`: use `"m"` para aluno homem (o motivo aparece como "desmarcada pelo aluno"). Para aluna, pode deixar sem.
    - `conferido_ate` é o dia anterior ao início do pacote, quando não há nada conferido ainda.
 3. Publique (`scripts/publicar.sh "Novo aluno"`) e rode o workflow à mão. O link do aluno fica `https://ajrperformance.com.br/personal/<slug>/`.
 

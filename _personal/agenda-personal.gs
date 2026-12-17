@@ -170,6 +170,8 @@ function processarAluno_(aluno, eventos, agora) {
   var limite = vence || '9999-12-31';
   var remarc = Object.keys(remarcadas).sort().filter(function (d) { return d <= limite; }).map(function (d) { return remarcadas[d]; });
 
+  if (aluno.sexo === 'm') remarc.forEach(function (r) { r.motivo = String(r.motivo).replace('pela aluna', 'pelo aluno'); });
+
   return {
     nome: aluno.nome, local: aluno.local || '', horarios: aluno.horarios || '',
     pacote_inicio: inicio, total: total, feitas: feitas, faltam: total - feitas,
