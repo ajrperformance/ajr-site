@@ -62,6 +62,31 @@ Se quiser trocar o link (ex.: o aluno repassou para alguém), troque o código d
 
 Apague o item dele do `alunos.json`, publique e rode o workflow. A página e o JSON dele são apagados.
 
+## Conexão com a agenda (ao vivo, via Apps Script)
+
+A página do aluno lê a Google Agenda na hora, por um web app do Google Apps Script (`_personal/agenda-personal.gs`). A lista de alunos continua no `alunos.json`, que o script lê direto do GitHub. Não precisa de conta de serviço nem de workflow. Se o web app falhar, a página usa o arquivo estático `personal/dados/<slug>.json`.
+
+Instalar (uma vez, logado como aldemirjrpersonal@gmail.com):
+1. Abra https://script.google.com → **Novo projeto**. Dê o nome `AJR Agenda Personal`.
+2. Apague o código que vem pronto e cole todo o conteúdo de `_personal/agenda-personal.gs`. Salve.
+3. Na coluna da esquerda, **Serviços (+)** → **Google Calendar API** → **Adicionar**.
+4. No topo, escolha a função **testar** e clique em **Executar**. Autorize (se aparecer "app não verificado": Avançado → Acessar AJR Agenda Personal). O registro mostra os dados de cada aluno.
+5. **Implantar → Nova implantação** → engrenagem → **App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**. **Implantar** e copie o URL que termina em `/exec`.
+6. Cole o URL em `var API=''` no `personal/aluno.html`, rode o gerador (para copiar o modelo) e publique.
+
+Se mudar o código depois: **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão**. Assim o URL continua o mesmo.
+A resposta fica guardada por 5 minutos; uma mudança na agenda aparece no link em até 5 minutos.
+
+## Quando a aula não acontece (o que fazer na agenda)
+
+- **Vai repor em outro dia:** arraste o evento para o novo dia/horário (só este evento). O link mostra a aula no dia novo como "reposição" e o dia original em "Aulas remarcadas".
+  Para escolher o motivo que aparece, escreva na descrição: `aluna`, `professor` ou `feriado`. Sem isso, aparece só "remarcada".
+- **Não vai repor / foi cancelada:** deixe o evento no dia e escreva na descrição
+  `[check-in] não aconteceu · desmarcada pela aluna` (ou `· feriado`, `· imprevisto do professor`).
+  Também vale começar o título com `X ` (ex.: `X Personal Clínica Ana Claudia`). A aula não desconta do pacote.
+- **Não apague o evento**: apagado, ele some do link sem aparecer em remarcadas.
+- Aula que já passou sem nenhuma anotação conta como **feita**.
+
 ## Regras que o gerador aplica (só para eventos depois de `conferido_ate`)
 
 - Ignora eventos com status `cancelled` e títulos que não contêm o filtro.
@@ -69,5 +94,6 @@ Apague o item dele do `alunos.json`, publique e rode o workflow. A página e o J
 - `[check-in] realizada`, ou evento que já terminou sem "não aconteceu": conta como feita.
 - Evento futuro: agendada, com horário.
 - Aula em dia fora de `dias_fixos` (evento movido ou avulso): recebe a observação "reposição".
+- Aula de dia fixo movida para outro dia: o dia original entra em remarcadas (motivo pela descrição: aluna/professor/feriado; senão "remarcada").
 - Uma aula por data, até completar o `total`, em ordem de data. A data de vencimento é a da última aula do pacote.
 - O JSON só é regravado (e commitado) quando algo muda. O "Atualizado em" mostra a última mudança.

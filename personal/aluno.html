@@ -107,7 +107,12 @@ footer p{margin:0 0 4px}
   var app=document.getElementById('app');
   if(!slug){app.innerHTML='<p class="erro">Use o link que o Aldemir te enviou.</p>';return}
 
-  fetch('/personal/dados/'+slug+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render)
+  // Ao vivo: web app do Apps Script (_personal/agenda-personal.gs) que lê a Google Agenda.
+  // Se estiver vazio ou falhar, usa o arquivo estático /personal/dados/<slug>.json.
+  var API='';
+  function estatico(){return fetch('/personal/dados/'+slug+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  var pedido=API?fetch(API+'?slug='+slug,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.erro||!x.aulas)throw 0;return x}).catch(estatico):estatico();
+  pedido.then(render)
     .catch(function(){app.innerHTML='<p class="erro">Não encontramos esta agenda. Confira o link que o Aldemir te enviou.</p>'});
 
   function render(x){

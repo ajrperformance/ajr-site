@@ -135,6 +135,7 @@ def processar_aluno(aluno, eventos, agora):
 
     aulas = {}        # data → aula
     remarcadas = {}   # data → item
+    movidas = {}      # data original (dia fixo) → motivo, de aulas trocadas de dia
     for a in hist.get("aulas", []):
         aulas[a["data"]] = {"data": a["data"], "status": "feita", "hora": a.get("hora"), "obs": a.get("obs")}
     for r in hist.get("remarcadas", []):
@@ -161,6 +162,11 @@ def processar_aluno(aluno, eventos, agora):
 
         orig = quando(ev.get("originalStartTime"))
         movido = orig is not None and orig != ini
+        if movido and orig.date() != dia and orig.weekday() in dias_fixos:
+            od = orig.date()
+            if od > corte and od >= date.fromisoformat(aluno["pacote_inicio"]):
+                texto = re.sub(r"\[check-in\][^\n<]*", " ", ev.get("description") or "")
+                movidas[od.isoformat()] = motivo_publico(texto, "")
         obs = "reposição" if (dias_fixos and dia.weekday() not in dias_fixos and (movido or not ev.get("recurringEventId"))) else None
 
         passou = (fim or ini) <= agora
@@ -170,6 +176,11 @@ def processar_aluno(aluno, eventos, agora):
             continue  # sem datas duplicadas; feita vale mais que agendada
         aulas[chave] = {"data": chave, "status": status, "hora": hora, "obs": obs}
         remarcadas.pop(chave, None)
+
+    # Dia fixo cuja aula foi trocada para outro dia aparece como remarcado
+    for d, motivo in movidas.items():
+        if d not in aulas:
+            remarcadas.setdefault(d, {"data": d, "motivo": motivo})
 
     lista = sorted(aulas.values(), key=lambda a: a["data"])[:total]
     for i, a in enumerate(lista, 1):
