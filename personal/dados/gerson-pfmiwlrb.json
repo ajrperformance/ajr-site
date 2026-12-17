@@ -2,58 +2,57 @@
   "nome": "Gerson",
   "local": "Clínica Vitallitè",
   "horarios": "Segundas e quartas 6h00",
-  "pacote_inicio": "2026-11-16",
+  "pacote_inicio": "2026-12-14",
   "total": 6,
-  "feitas": 6,
-  "faltam": 0,
-  "vence": "2026-12-09",
-  "concluido": true,
+  "feitas": 0,
+  "faltam": 6,
+  "vence": "2027-01-06",
+  "concluido": false,
   "aulas": [
     {
-      "data": "2026-11-16",
-      "status": "feita",
-      "hora": "06:15",
+      "data": "2026-12-21",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 1
     },
     {
-      "data": "2026-11-25",
-      "status": "feita",
-      "hora": "06:15",
+      "data": "2026-12-23",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 2
     },
     {
-      "data": "2026-11-27",
-      "status": "feita",
-      "hora": "06:15",
-      "obs": "reposição",
+      "data": "2026-12-28",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 3
     },
     {
-      "data": "2026-11-30",
-      "status": "feita",
-      "hora": "06:15",
+      "data": "2026-12-30",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 4
     },
     {
-      "data": "2026-12-02",
-      "status": "feita",
-      "hora": "06:15",
+      "data": "2027-01-04",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 5
     },
     {
-      "data": "2026-12-09",
-      "status": "feita",
-      "hora": "06:15",
+      "data": "2027-01-06",
+      "status": "agendada",
+      "hora": "06:00",
       "n": 6
     }
   ],
   "remarcadas": [
     {
-      "data": "2026-11-18",
+      "data": "2026-12-14",
       "motivo": "desmarcada pelo aluno"
     },
     {
-      "data": "2026-12-07",
+      "data": "2026-12-16",
       "motivo": "desmarcada pelo aluno"
     }
   ],
