@@ -1,109 +1,87 @@
 {
   "nome": "Ana Claudia",
   "local": "Clínica Vitallitè",
-  "horarios": "Segundas 9h15 e quartas 7h15",
-  "pacote_inicio": "2026-09-24",
+  "horarios": "Quartas 7h00 e sábados 7h30",
+  "pacote_inicio": "2026-11-16",
   "total": 12,
-  "feitas": 12,
-  "faltam": 0,
-  "vence": "2026-11-13",
-  "concluido": true,
+  "feitas": 9,
+  "faltam": 3,
+  "vence": "2026-12-26",
+  "concluido": false,
   "aulas": [
     {
-      "data": "2026-09-28",
+      "data": "2026-11-16",
       "status": "feita",
       "hora": "09:15",
       "n": 1
     },
     {
-      "data": "2026-09-30",
+      "data": "2026-11-18",
       "status": "feita",
-      "hora": "07:15",
+      "hora": "07:00",
       "n": 2
     },
     {
-      "data": "2026-10-07",
+      "data": "2026-11-23",
       "status": "feita",
-      "hora": "07:15",
+      "hora": "09:15",
       "n": 3
     },
     {
-      "data": "2026-10-10",
+      "data": "2026-11-25",
       "status": "feita",
-      "obs": "reposição",
+      "hora": "07:00",
       "n": 4
     },
     {
-      "data": "2026-10-14",
+      "data": "2026-12-02",
       "status": "feita",
-      "hora": "07:15",
+      "hora": "07:00",
       "n": 5
     },
     {
-      "data": "2026-10-19",
+      "data": "2026-12-05",
       "status": "feita",
-      "hora": "09:15",
+      "hora": "07:30",
       "n": 6
     },
     {
-      "data": "2026-10-21",
+      "data": "2026-12-09",
       "status": "feita",
-      "hora": "07:15",
+      "hora": "07:00",
       "n": 7
     },
     {
-      "data": "2026-10-28",
+      "data": "2026-12-12",
       "status": "feita",
-      "hora": "07:15",
+      "hora": "07:30",
       "n": 8
     },
     {
-      "data": "2026-10-31",
+      "data": "2026-12-16",
       "status": "feita",
-      "obs": "reposição",
+      "hora": "07:00",
       "n": 9
     },
     {
-      "data": "2026-11-04",
-      "status": "feita",
-      "hora": "07:15",
+      "data": "2026-12-19",
+      "status": "agendada",
+      "hora": "07:30",
       "n": 10
     },
     {
-      "data": "2026-11-09",
-      "status": "feita",
-      "hora": "09:15",
+      "data": "2026-12-23",
+      "status": "agendada",
+      "hora": "07:00",
       "n": 11
     },
     {
-      "data": "2026-11-13",
-      "status": "feita",
-      "hora": "07:15",
-      "obs": "reposição",
+      "data": "2026-12-26",
+      "status": "agendada",
+      "hora": "07:30",
       "n": 12
     }
   ],
-  "remarcadas": [
-    {
-      "data": "2026-10-05",
-      "motivo": "imprevisto do professor"
-    },
-    {
-      "data": "2026-10-12",
-      "motivo": "feriado"
-    },
-    {
-      "data": "2026-10-26",
-      "motivo": "desmarcada pela aluna"
-    },
-    {
-      "data": "2026-11-02",
-      "motivo": "feriado"
-    },
-    {
-      "data": "2026-11-11",
-      "motivo": "desmarcada pela aluna"
-    }
-  ],
-  "atualizado": "2026-11-15T08:22:48-03:00"
+  "remarcadas": [],
+  "atualizado": "2026-12-17T12:00:00-03:00"
 }
