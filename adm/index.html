@@ -18,7 +18,7 @@ input,select,textarea{width:100%;font:16px "Space Grotesk",sans-serif;padding:9p
 textarea{min-height:110px;line-height:1.5}
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;font:600 15px "Space Grotesk";text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;font:600 15px "Space Grotesk",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .btn.pri{background:var(--dark);border-color:var(--dark);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#08090b}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
 .btn.del{color:var(--red)}
@@ -32,7 +32,7 @@ header{background:var(--dark);color:#f0ede8;position:sticky;top:0;z-index:10}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(4vw,14px)}
 .top h1{font-size:20px}.top h1 span{color:var(--gold)}.top small{color:#bdb6a8}
 nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,14px)}
-nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#d8d2c5;font:600 15px "Space Grotesk";padding:10px 12px;min-height:44px;cursor:pointer}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#d8d2c5;font:600 15px "Space Grotesk",sans-serif;padding:10px 12px;min-height:44px;cursor:pointer}
 nav button[aria-current=true]{color:#fff;border-bottom-color:var(--gold)}
 main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 70px}
 .lead{color:var(--mute);margin:0 0 14px}
@@ -54,7 +54,7 @@ main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 70px}
 .miss{background:#fff1c9;border-radius:3px;padding:0 3px}
 .when{font-size:13px;color:var(--goldd);margin:2px 0 8px}
 .tabs2{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tabs2 button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:500 14px "Space Grotesk";min-height:38px;cursor:pointer}
+.tabs2 button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:500 14px "Space Grotesk",sans-serif;min-height:38px;cursor:pointer}
 .tabs2 button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
 .num{text-align:right;white-space:nowrap}
@@ -74,6 +74,40 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .ckgrid div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.ckgrid b{display:block;font:700 22px "Chakra Petch"}.ckgrid span{font-size:12px;color:var(--mute)}
 .bodies{display:flex;gap:6px;justify-content:center;background:#08090b;border-radius:10px;padding:10px}.bodies svg{height:230px;width:auto}
 .why{font-size:14px;padding:3px 0}.hb{display:grid;grid-template-columns:120px 1fr 34px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+/* whatsapp */
+main.wide{max-width:1640px}
+.wa-h{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end}
+.wa-h .row input{width:220px}
+.wa-tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 3px 10px}
+.wa-tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:500 14px "Space Grotesk",sans-serif;min-height:40px;cursor:pointer;color:var(--ink)}
+.wa-tabs button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.wa-tabs b{margin-left:5px}.wa-tabs .hot b{color:var(--red)}.wa-tabs [aria-pressed=true] b{color:var(--gold)}
+.wa-g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.wa-g.on{grid-template-columns:minmax(0,1fr) 400px}
+.wa-b{display:flex;gap:10px;overflow-x:auto;align-items:stretch;padding:3px 3px 12px}
+.wa-c{flex:0 0 264px;background:#efeadf;border-radius:10px;padding:10px;min-height:62vh}
+.wa-c h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;padding:2px 2px 9px}.wa-c h3 span{color:var(--mute)}
+.wa-l{max-width:820px}
+.wa-i{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:grab}
+.wa-i:hover{border-color:var(--gold)}.wa-i:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.wa-i.sel{border-color:var(--dark);box-shadow:0 0 0 1px var(--dark)}.wa-i.drag{opacity:.4}
+.wa-i .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.wa-i .l1 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-i time{font-size:12px;color:var(--mute);flex:none}
+.wa-i p{margin:3px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.wa-i .l3{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.wa-i .l3:empty{display:none}
+.pill.wait{background:#fff1c9;color:#6b4e00}
+.wa-sg{border:1px dashed var(--goldd);background:none;color:#6d5517;border-radius:6px;font:500 13px "Space Grotesk",sans-serif;padding:5px 8px;cursor:pointer;min-height:32px;text-align:left}
+.drop{outline:2px dashed var(--goldd);outline-offset:-1px;background:#f6ecd0!important;color:var(--ink)!important}
+.wa-chat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;display:flex;flex-direction:column;height:calc(100vh - 310px);min-height:480px;position:sticky;top:112px;overflow:hidden}
+.wa-ch{padding:12px;border-bottom:1px solid var(--line)}
+.wa-m{flex:1;overflow:auto;padding:12px;background:var(--soft);display:flex;flex-direction:column;gap:7px}
+.wa-m div{max-width:86%;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+.wa-m .nos{align-self:flex-end;background:#e4f3e9;border-color:#c5e3cf}.wa-m small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.wa-m .fail small{color:var(--red)}
+.wa-f{padding:10px;border-top:1px solid var(--line);display:grid;gap:8px}.wa-f textarea{min-height:76px}
+.wa-f .note{font-size:14px;margin:0;color:var(--mute)}
+.colr{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;margin-bottom:8px}
+@media(max-width:1000px){.wa-g.on{grid-template-columns:minmax(0,1fr)}.wa-chat{position:fixed;inset:0;height:100dvh;min-height:0;z-index:15;border-radius:0}}
+@media(max-width:600px){.wa-c{flex-basis:82vw;min-height:40vh}.wa-h .row,.wa-h .row input{width:100%}.wa-h .row input{flex:1;width:auto}}
 @media(max-width:600px){.top small{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -202,6 +236,7 @@ function start(){
  subs.push(onSnapshot(query(collection(fs,'adm_atividades'),where('data','>=',addDays(today(),-90))),s=>{ACTS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.data+a.hora)<(b.data+b.hora)?1:-1);render()},err));
  subs.push(onSnapshot(collection(fs,'adm_checklist'),s=>{CHK={};s.docs.forEach(d=>CHK[d.id]=d.data());render()},err));
  subs.push(onSnapshot(collection(fs,'adm_checkins'),s=>{CKS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));render()},e=>console.warn('adm_checkins',e)));
+ wStart();
  render();
 }
 async function logAct(tipo,desc,c){
@@ -209,12 +244,13 @@ async function logAct(tipo,desc,c){
 }
 
 /* ---------- navegação ---------- */
-const VIEWS=[['hoje','Hoje'],['contatos','Contatos'],['patrocinio','Patrocínio'],['mensagens','Mensagens'],['checkins','Check-ins'],['relatorio','Relatório']];
-function renderNav(){$('nav').innerHTML=VIEWS.filter(v=>v[0]!=='relatorio'||isAdmin).map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===view}">${v[1]}</button>`).join('')}
+const VIEWS=[['hoje','Hoje'],['whats','WhatsApp'],['contatos','Contatos'],['patrocinio','Patrocínio'],['mensagens','Mensagens'],['checkins','Check-ins'],['relatorio','Relatório']];
+function renderNav(){$('nav').innerHTML=VIEWS.filter(v=>v[0]!=='relatorio'||isAdmin).map(v=>`<button data-v="${v[0]}" aria-current="${v[0]===view}">${v[1]}${v[0]==='whats'&&W.conv.some(c=>c.pend)?` (${W.conv.filter(c=>c.pend).length})`:''}</button>`).join('')}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;editing=null;history.replaceState(null,'','#'+view);render();scrollTo(0,0)});
 {const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
 let editing=null;
 function render(){if(!ME)return;renderNav();if(view==='relatorio'&&!isAdmin)view='hoje';
+ $('main').classList.toggle('wide',view==='whats');if(view==='whats'){wDraw();return}
  $('main').innerHTML=view==='hoje'?vHoje():view==='contatos'?vContatos():view==='mensagens'?vMensagens():view==='checkins'?vCheckins():view==='patrocinio'?vPatro():vRelatorio()}
 
 /* ---------- HOJE ---------- */
@@ -253,8 +289,8 @@ function vContatos(){
  <section class="card">${L.length?`<div class="list">${L.map(itemHTML).join('')}</div>`:'<p class="empty">Nenhum contato com esse filtro.</p>'}</section>`;
 }
 function opts(a,v){return a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}
-function openContact(id){
- const c=id?CONT.find(x=>x.id===id):{nome:'',tel:'',cat:'Lead',st:'Novo',org:'',pts:'',prox:today(),obs:''};if(!c)return;
+function openContact(id,pre){
+ const c=id?CONT.find(x=>x.id===id):{nome:'',tel:'',cat:'Lead',st:'Novo',org:'',pts:'',prox:today(),obs:'',...pre};if(!c)return;
  const hist=id?ACTS.filter(a=>a.contatoId===id):[];
  const secs=S.filter(s=>s.m);
  $('dlgc').innerHTML=`<div class="dlg-h"><h3>${id?esc(c.nome):'Novo contato'}</h3><button class="btn sm" data-close="1">Fechar</button></div>
@@ -373,6 +409,117 @@ function ckDetail(key){const g=ckGroups().find(x=>x.key===key);if(!g)return;cons
  ${g.L.map(x=>`<tr><td>${br(x.data)}</td><td class="num">${x.sessoes}</td><td class="num">${x.ader}%</td><td class="num">${x.pse}</td><td class="num">${x.carga}</td><td class="num">${bemEstar(x.hooper)}%</td><td class="num">${Object.keys(x.dores||{}).length}</td></tr>`).join('')}</table>
  ${g.c?`<div class="row" style="margin-top:14px"><button class="btn" data-open="${esc(g.c.id)}">Abrir contato</button></div>`:''}`;
  $('dlg').dataset.id='';$('dlg').showModal()}
+
+/* ---------- WHATSAPP ----------
+ adm_wa_conversas/{id}: nome, tel, col, pend (falta responder), espera (ts), ultTxt, ultTs, ultCli (ts da última msg do cliente)
+ adm_wa_mensagens/{id}: conv, de ('cli'|'nos'), txt, ts, por, st ('enviando'|'enviado'|'entregue'|'lido'|'falhou')
+ adm_wa_config/colunas: lista [{id,n}]
+ Só o servidor (Cloudflare) grava mensagens; o painel pede o envio em /enviar. */
+const WCOLP=[{id:'novo',n:'Novos'},{id:'quente',n:'Lead quente'},{id:'vo2',n:'Teste de VO₂'},{id:'perf',n:'AJR Performance'},{id:'online',n:'AJR Online'},{id:'agendado',n:'Agendado'},{id:'cliente',n:'Clientes'},{id:'tecnico',n:'Técnico · Aldemir'}];
+const W={conv:[],msgs:[],cols:WCOLP,tab:'quadro',q:'',open:'',draft:{},drag:'',ok:false,err:false,un:null,scr:0,bottom:true};
+const H24=864e5;
+const WA_API='https://ajr-whatsapp.aldemirjrpersonal.workers.dev'; /* endereço do servidor na Cloudflare, sem barra no fim */
+async function waApi(b){if(!WA_API)throw Error('O servidor do WhatsApp ainda não foi ligado');
+ const r=await fetch(WA_API+'/enviar',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify(b)});return r.json()}
+const wCol=c=>W.cols.some(k=>k.id===c.col)?c.col:'novo';
+const wNome=id=>W.cols.find(k=>k.id===id)?.n||'Novos';
+const wAgo=ts=>{const m=Math.max(0,Math.floor((Date.now()-ts)/6e4));return m<1?'agora':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
+const wTel=t=>{let d=phone(t).slice(2);return d?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:''};
+const wKey=t=>{const d=phone(t).slice(2);return d.length>=10?d.slice(0,2)+d.slice(-8):''};
+const wCont=c=>{const k=wKey(c.tel);return k?CONT.find(x=>wKey(x.tel)===k):null};
+const wNm=c=>wCont(c)?.nome||c.nome||wTel(c.tel)||'Sem número';
+/* sugestão de coluna pelo texto do cliente */
+function wSug(c){if(!c.pend||c.naoSug===c.ultCli)return'';const x=norm(c.ultTxt),at=wCol(c);
+ const r=/duvida tecnica|\bdor\b|doendo|lesao|zona de treino/.test(x)?'tecnico':/quanto custa|valor|preco|horario|agendar|parcela|\bpix\b/.test(x)&&!['cliente','agendado'].includes(at)?'quente':at!=='novo'?'':/vo2|vo₂|ventilometria/.test(x)?'vo2':/online/.test(x)?'online':/performance/.test(x)?'perf':'';
+ return r&&r!==at&&W.cols.some(k=>k.id===r)?r:''}
+function wStart(){
+ const bad=e=>{console.warn('whatsapp',e);W.err=true;render()};
+ subs.push(onSnapshot(collection(fs,'adm_wa_conversas'),s=>{W.conv=s.docs.map(d=>({id:d.id,...d.data()}));W.ok=true;W.err=false;render()},bad));
+ subs.push(onSnapshot(collection(fs,'adm_wa_config'),s=>{const d=s.docs.find(d=>d.id==='colunas');const L=d&&d.data().lista;W.cols=L&&L.length?L:WCOLP;render()},bad));
+ subs.push(()=>{wClose();W.conv=[];W.ok=false});
+ const tick=setInterval(()=>{if(view==='whats')render()},60000);subs.push(()=>clearInterval(tick));
+}
+function wClose(){if(W.un)W.un();W.un=null;W.open='';W.msgs=[]}
+function wOpen(id){wClose();W.open=id;W.bottom=true;
+ W.un=onSnapshot(query(collection(fs,'adm_wa_mensagens'),where('conv','==',id)),s=>{W.msgs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ts-b.ts);render()},e=>toast('Não abriu as mensagens'));render()}
+async function wMove(id,col){const c=W.conv.find(x=>x.id===id);if(!c)return;
+ if(col==='responder'){if(!c.pend){try{await updateDoc(doc(fs,'adm_wa_conversas',id),{pend:true,espera:Date.now()});toast('Marcada para responder')}catch(e){toast('Não salvou')}}return}
+ if(!W.cols.some(k=>k.id===col)||wCol(c)===col)return;
+ try{await updateDoc(doc(fs,'adm_wa_conversas',id),{col});toast(`${wNm(c)} → ${wNome(col)}`);logAct('whatsapp',`WhatsApp: ${wNome(wCol(c))} → ${wNome(col)}`,wCont(c)||{nome:c.nome})}catch(e){toast('Não moveu: confira a conexão')}}
+async function wSend(){const c=W.conv.find(x=>x.id===W.open);const txt=(W.draft[W.open]||'').trim();if(!c||!txt)return;
+ if(!(c.ultCli&&Date.now()-c.ultCli<H24)){toast('Passou das 24 h: responda pelo celular');return}
+ const ts=Date.now();W.draft[c.id]='';W.bottom=true;const ta=$('wtx');if(ta)ta.value='';
+ const id='p'+ts+Math.random().toString(36).slice(2,8);
+ W.msgs.push({id,conv:c.id,de:'nos',txt,ts,por:ME,st:'enviando'});render();
+ try{const r=await waApi({conv:c.id,txt,id});if(r.erro)throw Error(r.erro)}catch(e){W.msgs=W.msgs.filter(m=>m.id!==id);if(!W.draft[c.id])W.draft[c.id]=txt;W.force=true;render();toast(e.message==='Failed to fetch'||e.message==='Load failed'?'Não enviou: confira a conexão':e.message);return}
+ logAct('mensagem','Respondeu no WhatsApp',wCont(c)||{nome:c.nome})}
+function wCard(c,showCol){const m=(Date.now()-c.espera)/6e4,s=wSug(c);
+ return `<div class="wa-i ${c.id===W.open?'sel':''}" draggable="true" tabindex="0" role="button" data-wopen="${esc(c.id)}"><div class="l1"><b>${esc(wNm(c))}</b><time>${wAgo(c.ultTs)}</time></div><p>${c.ultDe==='nos'?'Você: ':''}${esc(c.ultTxt)}</p><div class="l3">${c.pend?`<span class="pill ${m>=15?'late':'wait'}">Responder · ${wAgo(c.espera)}</span>`:''}${showCol?`<span class="pill">${esc(wNome(wCol(c)))}</span>`:''}${s?`<button class="wa-sg" data-wmv="${s}" data-wid="${esc(c.id)}">Mover para ${esc(wNome(s))}?</button>`:''}</div></div>`}
+function wChat(){const c=W.conv.find(x=>x.id===W.open);if(!c)return'';const k=wCont(c);const abre=c.ultCli&&Date.now()-c.ultCli<H24;
+ const ST={enviando:'enviando…',enviado:'enviada',entregue:'entregue',lido:'lida',falhou:'não enviada'};
+ const hm=t=>{const d=new Date(t);return (dstr(d)===today()?'':br(dstr(d))+' ')+pad(d.getHours())+':'+pad(d.getMinutes())};
+ return `<aside class="wa-chat" aria-label="Conversa"><div class="wa-ch"><div class="dlg-h"><div><h3>${esc(wNm(c))}</h3><span style="font-size:13px;color:var(--mute)">${esc(wTel(c.tel))}</span></div><button class="btn sm" data-wx="close">Fechar</button></div>
+ <label for="wcol">Coluna</label><select id="wcol">${W.cols.map(x=>`<option value="${esc(x.id)}" ${x.id===wCol(c)?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <div class="row" style="margin-top:8px">${k?`<button class="btn sm" data-open="${esc(k.id)}">Abrir contato</button>`:'<button class="btn sm" data-wx="cad">Cadastrar contato</button>'}<button class="btn sm" data-wx="pend">${c.pend?'Não precisa responder':'Marcar para responder'}</button></div></div>
+ <div class="wa-m" id="wmsgs">${W.msgs.map(m=>`<div class="${m.de==='nos'?'nos':''} ${m.st==='falhou'?'fail':''}">${esc(m.txt)}<small>${m.de==='nos'?esc(m.por||'Celular')+' · ':''}${hm(m.ts)}${m.de==='nos'&&ST[m.st]?' · '+ST[m.st]:''}${m.erro?': '+esc(m.erro):''}</small></div>`).join('')}</div>
+ <form class="wa-f" id="wform">${abre?`<select id="wmod" aria-label="Usar mensagem pronta"><option value="">Usar mensagem pronta…</option>${S.filter(s=>s.m).map(s=>`<optgroup label="${esc(s.t)}">${msgs(s).filter(m=>!m.copy).map(m=>`<option value="${esc(m.k)}">${esc(m.h)}</option>`).join('')}</optgroup>`).join('')}</select><textarea id="wtx" aria-label="Resposta" placeholder="Escreva a resposta">${esc(W.draft[c.id]||'')}</textarea><button class="btn wa" type="submit">Enviar</button>`:`<p class="note">A última mensagem do cliente tem mais de 24 h. Pelo painel, o WhatsApp não aceita texto livre depois disso. Responda pelo aplicativo.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${phone(c.tel)}">Abrir no WhatsApp</a>`}</form></aside>`}
+function vWhats(){
+ if(W.err||!W.ok)return `<h2>WhatsApp</h2><section class="card"><h3>${W.err?'WhatsApp ainda não conectado':'Carregando conversas…'}</h3>${W.err?'<p>As conversas aparecem aqui quando o número for ligado ao painel e as permissões do banco forem publicadas.</p>':''}</section>`;
+ if(!W.conv.length)return `<h2>WhatsApp</h2><section class="card"><h3>Nenhuma conversa ainda</h3><p>As mensagens aparecem aqui assim que o número for conectado.</p><button class="btn gold" data-wx="teste">Testar servidor</button><p id="wteste" role="status"></p></section>`;
+ const q=norm(W.q);const L=W.conv.filter(c=>!q||norm(wNm(c)).includes(q)||(q.replace(/\D/g,'')&&phone(c.tel).includes(q.replace(/\D/g,'')))||norm(c.ultTxt).includes(q)).sort((a,b)=>b.ultTs-a.ultTs);
+ const P=L.filter(c=>c.pend).sort((a,b)=>a.espera-b.espera);const inc=id=>L.filter(c=>wCol(c)===id).sort((a,b)=>(b.pend?1:0)-(a.pend?1:0)||(a.pend?a.espera-b.espera:b.ultTs-a.ultTs));
+ if(!['quadro','todas','responder'].includes(W.tab)&&!W.cols.some(k=>k.id===W.tab))W.tab='quadro';
+ const tb=(id,n,k,h)=>`<button data-wtab="${esc(id)}" aria-pressed="${W.tab===id}" class="${h?'hot':''}">${esc(n)}${k==null?'':`<b>${k}</b>`}</button>`;
+ const list=W.tab==='todas'?L:W.tab==='responder'?P:inc(W.tab);
+ const vazio={todas:'Nenhuma conversa encontrada.',responder:'Ninguém esperando resposta.'}[W.tab]||'Nenhuma conversa nesta coluna. Arraste uma até a aba dela.';
+ return `<div class="wa-h"><div><h2>WhatsApp</h2><p class="lead">Arraste a conversa para outra coluna ou para uma aba.</p></div><div class="row"><input id="wq" value="${esc(W.q)}" placeholder="Buscar conversa" aria-label="Buscar conversa"><button class="btn" data-wx="cols">Editar colunas</button></div></div>
+ <div class="wa-tabs" id="wtabs">${tb('quadro','Quadro')}${tb('todas','Todas',L.length)}${tb('responder','A responder',P.length,P.length)}${W.cols.map(k=>tb(k.id,k.n,inc(k.id).length)).join('')}</div>
+ <div class="wa-g ${W.open?'on':''}">${W.tab==='quadro'?`<div class="wa-b" id="wboard">${W.cols.map(k=>{const I=inc(k.id);return `<section class="wa-c" data-wcol="${esc(k.id)}"><h3>${esc(k.n)}<span>${I.length}</span></h3>${I.map(c=>wCard(c)).join('')}</section>`}).join('')}</div>`:`<div class="wa-l">${list.map(c=>wCard(c,['todas','responder'].includes(W.tab))).join('')||`<p class="empty">${vazio}</p>`}</div>`}${W.open?wChat():''}</div>`}
+/* redesenha sem perder texto, foco nem rolagem */
+function wDraw(){if(W.drag){W.dirty=true;return}
+ const a=document.activeElement,f=a&&['wtx','wq'].includes(a.id)?{id:a.id,s:a.selectionStart,e:a.selectionEnd}:null,ow=a?.dataset?.wopen;
+ if(a&&['wcol','wmod'].includes(a.id)&&!W.force){W.dirty=true;return}W.force=false;
+ const o={b:$('wboard')?.scrollLeft||0,t:$('wtabs')?.scrollLeft||0},m=$('wmsgs'),mt=m?m.scrollTop:0;if(m&&m.scrollHeight-m.scrollTop-m.clientHeight<60)W.bottom=true;
+ $('main').innerHTML=vWhats();
+ if($('wboard'))$('wboard').scrollLeft=o.b;if($('wtabs'))$('wtabs').scrollLeft=o.t;
+ const n=$('wmsgs');if(n){n.scrollTop=W.bottom?n.scrollHeight:mt;if(W.msgs.length)W.bottom=false}
+ if(f&&$(f.id)){$(f.id).focus({preventScroll:true});$(f.id).setSelectionRange(f.s,f.e)}else if(ow)document.querySelector(`[data-wopen="${CSS.escape(ow)}"]`)?.focus({preventScroll:true})}
+function wCols(){$('dlgc').innerHTML=`<div class="dlg-h"><h3>Editar colunas</h3><button class="btn sm" data-close="1">Fechar</button></div><p class="lead">Ao excluir uma coluna, as conversas dela voltam para ${esc(W.cols.find(k=>k.id==='novo')?.n||'Novos')}.</p>
+ ${W.cols.map((k,i)=>`<div class="colr"><input data-cn="${i}" value="${esc(k.n)}" aria-label="Nome da coluna" maxlength="30"><button class="btn" data-cu="${i}" aria-label="Mover ${esc(k.n)} para a esquerda" ${i?'':'disabled'}>←</button><button class="btn" data-cd="${i}" aria-label="Mover ${esc(k.n)} para a direita" ${i<W.cols.length-1?'':'disabled'}>→</button>${k.id==='novo'?'<span></span>':`<button class="btn del" data-cx="${i}">Excluir</button>`}</div>`).join('')}
+ <form id="wnova" class="row" style="margin-top:12px"><input id="wnn" placeholder="Nova coluna, ex.: Performance Day" aria-label="Nova coluna" maxlength="30" required style="flex:1"><button class="btn gold" type="submit">Adicionar</button></form>`;
+ $('dlg').dataset.id='';if(!$('dlg').open)$('dlg').showModal()}
+async function wSaveCols(L){try{await setDoc(doc(fs,'adm_wa_config','colunas'),{lista:L,por:ME});W.cols=L;wCols()}catch(e){toast('Não salvou as colunas')}}
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-cu],[data-cd],[data-cx]');if(!b)return;const L=W.cols.map(k=>({...k}));
+ if(b.dataset.cx!==undefined){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar';return}L.splice(+b.dataset.cx,1)}
+ else{const i=+(b.dataset.cu??b.dataset.cd),j=b.dataset.cu!==undefined?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}wSaveCols(L)});
+$('dlg').addEventListener('change',e=>{const i=e.target.dataset.cn;if(i===undefined)return;const v=e.target.value.trim();if(!v){e.target.value=W.cols[i].n;return}wSaveCols(W.cols.map((k,j)=>j===+i?{...k,n:v}:k))});
+$('dlg').addEventListener('submit',e=>{if(e.target.id!=='wnova')return;e.preventDefault();const n=$('wnn').value.trim();if(n)wSaveCols([...W.cols,{id:'c'+Date.now(),n}])});
+$('main').addEventListener('click',async e=>{const b=e.target.closest('[data-wmv],[data-wx],[data-wtab],[data-wopen]');if(!b)return;const d=b.dataset;
+ if(d.wmv){wMove(d.wid,d.wmv);return}
+ if(d.wtab){W.tab=d.wtab;render();return}
+ if(d.wopen){wOpen(d.wopen);return}
+ const c=W.conv.find(x=>x.id===W.open);
+ if(d.wx==='cols')wCols();
+ if(d.wx==='teste'){const o=t=>{const p=$('wteste');if(p)p.textContent=t};o('Testando…');try{const r=await waApi({conv:'teste-conexao',txt:'teste',id:'teste-'+Date.now()});o(r.erro==='Conversa não encontrada'?'Tudo certo: o servidor respondeu e leu o banco. Nenhuma mensagem foi enviada.':'Falhou: '+(r.erro||'resposta inesperada'))}catch(e){o('Falhou: '+e.message)}return}
+ if(d.wx==='close'){wClose();render()}
+ if(d.wx==='cad'&&c)openContact(null,{nome:c.nome||'',tel:c.tel,org:''});
+ if(d.wx==='pend'&&c){try{await updateDoc(doc(fs,'adm_wa_conversas',c.id),c.pend?{pend:false}:{pend:true,espera:Date.now()})}catch(err){toast('Não salvou')}}});
+$('main').addEventListener('keydown',e=>{if(e.target.dataset.wopen&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wOpen(e.target.dataset.wopen)}
+ if(e.target.id==='wtx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();wSend()}});
+$('main').addEventListener('input',e=>{if(e.target.id==='wtx')W.draft[W.open]=e.target.value;if(e.target.id==='wq'){W.q=e.target.value;render()}});
+$('main').addEventListener('change',e=>{if(e.target.id==='wcol'){W.force=true;wMove(W.open,e.target.value)}
+ if(e.target.id==='wmod'&&e.target.value){const c=W.conv.find(x=>x.id===W.open);const m=S.filter(s=>s.m).flatMap(msgs).find(x=>x.k===e.target.value);if(!m)return;
+  W.draft[W.open]=fill(m.x,{nome:(c.nome||'').split(' ')[0],link:m.k.startsWith('acomp')?SITE:''},false);W.force=true;render();const t=$('wtx');t.focus();const i=t.value.search(/\{\w+\}/);if(i>=0)t.setSelectionRange(i,t.value.indexOf('}',i)+1)}});
+$('main').addEventListener('focusout',e=>{if(['wcol','wmod'].includes(e.target.id)&&W.dirty){W.dirty=false;setTimeout(()=>{if(view==='whats')render()},0)}});
+$('main').addEventListener('submit',e=>{if(e.target.id==='wform'){e.preventDefault();wSend()}});
+const wAlvo=e=>e.target.closest?.('[data-wcol],[data-wtab]:not([data-wtab=quadro]):not([data-wtab=todas])');
+const wLimpa=()=>document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));
+$('main').addEventListener('dragstart',e=>{const i=e.target.closest?.('[data-wopen]');if(!i)return;W.drag=i.dataset.wopen;e.dataTransfer.setData('text/plain',W.drag);e.dataTransfer.effectAllowed='move';i.classList.add('drag')});
+$('main').addEventListener('dragover',e=>{if(!W.drag)return;const b=$('wboard');if(b){const r=b.getBoundingClientRect();if(e.clientY>r.top){if(e.clientX>r.right-60)b.scrollLeft+=14;else if(e.clientX<r.left+60)b.scrollLeft-=14}}
+ const a=wAlvo(e);if(a){e.preventDefault();if(!a.classList.contains('drop')){wLimpa();a.classList.add('drop')}}else wLimpa()});
+const wFim=()=>{W.drag='';wLimpa();document.querySelectorAll('.wa-i.drag').forEach(x=>x.classList.remove('drag'));if(W.dirty){W.dirty=false;render()}};
+$('main').addEventListener('drop',e=>{const a=wAlvo(e);if(!a||!W.drag)return;e.preventDefault();const id=W.drag;wFim();wMove(id,a.dataset.wcol||a.dataset.wtab)});
+$('main').addEventListener('dragend',wFim);
 
 /* ---------- PATROCÍNIO ---------- */
 const PATRO=[
